@@ -86,10 +86,9 @@ class 取值执行:
                 键 = 位置
                 if isinstance(对象, (list, tuple, str)):
                     键 = 位置
-                    # 位置写成数字时从 1 开始数；写成变量时按语言的下标规则从 0 开始数
-                    if isinstance(位置, int) and not isinstance(位置, bool) \
-                            and not (isinstance(参数单元.get("位置"), dict)
-                                     and 参数单元["位置"].get("类型") == "名称"):
+                    # 文本与列表统一从 1 开始数：不论位置写成数字还是变量，
+                    # 都与数组.索引、文本.索引 一致（0/1 混用极易出错）。
+                    if isinstance(位置, int) and not isinstance(位置, bool):
                         键 = 位置 - 1
                 elif isinstance(对象, dict) and isinstance(键, int) \
                         and not isinstance(键, bool):
