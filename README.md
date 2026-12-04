@@ -3,6 +3,7 @@
 燃语言是一套用中文书写全部代码的编程语言，从词法分析到解释执行均以中文命名实现。解释器由 Python 编写，提供源码运行、单文件发行版、交互终端、标准库模块与 VSCode 语法高亮。
 
 - 仓库：<https://github.com/Afiredream/RanLanguage>
+- 在线文档：<https://afiredream.github.io/RanLanguage/>
 - 语法文档：[文档/语法文档.md](文档/语法文档.md)
 - 开发文档：[文档/开发文档.md](文档/开发文档.md)
 
