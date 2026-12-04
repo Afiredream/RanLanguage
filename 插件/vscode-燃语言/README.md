@@ -1,13 +1,13 @@
-# 燃梦中文语言 VSCode 插件
+# 燃语言 VSCode 插件
 
-为「燃梦中文语言」（象语言）提供语法高亮与语言配置。
+为「燃语言」（RanLanguage）提供语法高亮与语言配置。
 
 ## 文件类型
 
 | 扩展名 | 说明 |
 |---|---|
 | `.模块` | **模块文件**（推荐），可被其他文件 `导入` |
-| `.象` | 燃梦语言源文件 |
+| `.象` | 燃语言源文件 |
 | `.燃梦` | 同上（兼容写法） |
 | `测试文件` | 仓库中有无扩展名的测试文件 |
 
@@ -16,7 +16,7 @@
 ### 方式一：直接复制
 
 ```bash
-cp -r 插件/vscode-燃梦中文语言 ~/.vscode/extensions/
+cp -r 插件/vscode-燃语言 ~/.vscode/extensions/
 ```
 
 重启 VSCode 即可生效。
@@ -24,14 +24,14 @@ cp -r 插件/vscode-燃梦中文语言 ~/.vscode/extensions/
 ### 方式二：打包成 vsix
 
 ```bash
-cd 插件/vscode-燃梦中文语言
+cd 插件/vscode-燃语言
 npx @vscode/vsce package
-code --install-extension ranmeng-chinese-language-0.1.0.vsix
+code --install-extension ran-language-0.1.0.vsix
 ```
 
 ### 方式三：开发调试
 
-用 VSCode 打开 `插件/vscode-燃梦中文语言` 目录，按 `F5` 启动扩展开发宿主窗口。
+用 VSCode 打开 `插件/vscode-燃语言` 目录，按 `F5` 启动扩展开发宿主窗口。
 
 ## 高亮范围
 
@@ -63,12 +63,12 @@ code --install-extension ranmeng-chinese-language-0.1.0.vsix
 ## 目录结构
 
 ```
-vscode-燃梦中文语言/
+vscode-燃语言/
 ├── package.json                              插件清单
 ├── language-configuration/
 │   └── language-configuration.json           括号、注释、缩进规则
 ├── syntaxes/
-│   └── ranmeng.tmLanguage.json               语法高亮规则
+│   └── ran.tmLanguage.json                   语法高亮规则
 └── README.md
 ```
 
@@ -80,4 +80,4 @@ vscode-燃梦中文语言/
 
 ## 许可
 
-MIT
+GPL-3.0-or-later

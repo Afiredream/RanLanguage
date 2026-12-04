@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""生成燃梦中文语言的文档页面（HTML）。
+"""生成燃语言的文档页面（HTML）。
 
 用法：python3 生成文档.py
 输出：文档/index.html
@@ -134,7 +134,7 @@ def 生成():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>燃梦中文语言 · 文档</title>
+<title>燃语言 · 文档</title>
 <style>
   :root {
     --bg: #0f1419; --panel: #161c24; --panel2: #1c242e;
@@ -237,7 +237,7 @@ def 生成():
 <div class="wrap">
 
 <nav>
-  <div class="brand">燃梦中文语言</div>
+  <div class="brand">燃语言</div>
   <div class="ver">用中文写程序</div>
 
   <div class="group">入门</div>
@@ -258,7 +258,7 @@ def 生成():
 <main>
 
 <header>
-  <h1>燃梦中文语言</h1>
+  <h1>燃语言</h1>
   <p>一套用中文书写全部代码的编程语言，从词法分析到解释执行均由中文命名实现。</p>
 </header>
 
@@ -442,8 +442,8 @@ def 生成():
 
 <p>不带参数运行 <code>./运行</code> 会进入交互终端，可以逐行输入代码立即执行，变量在多次输入之间保留。</p>
 
-<pre>燃梦> <span class="k">变量</span> <span class="k">文本</span>:名字 = <span class="s">"张三"</span>
-燃梦> <span class="f">终端输出</span>(<span class="s">"你好，"</span> + 名字)
+<pre>燃> <span class="k">变量</span> <span class="k">文本</span>:名字 = <span class="s">"张三"</span>
+燃> <span class="f">终端输出</span>(<span class="s">"你好，"</span> + 名字)
 你好，张三</pre>
 
 <table>

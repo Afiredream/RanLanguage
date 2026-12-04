@@ -3,7 +3,7 @@
 from argparse import ArgumentParser
 
 参数解析 = ArgumentParser(
-    description='燃梦中文语言运行器',
+    description='燃语言运行器',
     epilog='不带参数运行时会进入交互终端。'
 )
 参数解析.add_argument('文件', nargs='?', type=str,

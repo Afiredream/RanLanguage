@@ -1,16 +1,40 @@
-# DSH Default Workspace
+# 燃语言（RanLanguage）
 
-This directory is managed as the safe default Workspace by the `better-basicfun` plugin.
+燃语言是一套用中文书写全部代码的编程语言，从词法分析到解释执行均以中文命名实现。解释器由 Python 编写，提供源码运行、单文件发行版、交互终端、标准库模块与 VSCode 语法高亮。
 
-- Normal files in this directory are writable in DSH's `workspace-write` mode.
-- `MEMORY.md` is persistent memory for sessions in this Workspace.
-- Project-local skills belong in `.dsh/skills/<skill-name>/SKILL.md`.
-- User-wide DSH skills belong in `/home/软件/软件仓库/DeepseekHarness/数据/.dsh/skills` and are discovered by DSH automatically.
-- Use the read-only `dsh_resources` tool to inspect installed plugins and source files, complete skill bodies, memory, full session records, storage files, unredacted settings, and credentials.
-- DSH settings, credentials, profiles, and raw state remain outside the Workspace write boundary.
-- Third-party reasoning controls are capability-gated; native DSH model controls remain authoritative.
+- 仓库：<https://github.com/Afiredream/RanLanguage>
+- 语法文档：[文档/语法文档.md](文档/语法文档.md)
+- 开发文档：[文档/开发文档.md](文档/开发文档.md)
 
-Security: this plugin intentionally makes sensitive DSH information readable by the model. Tool results may be sent to the configured model provider.
+## 快速开始
 
-DSH home: `/home/软件/软件仓库/DeepseekHarness/数据/.dsh`
-Default Workspace: `/home/usr/燃梦中文语言`
+```bash
+./运行 测试/测试01：你好世界      # 源码版运行文件
+./运行 -e '终端输出("你好")'      # 直接执行一段代码
+./运行                            # 交互终端
+
+make                              # 打包单文件并安装到 ~/bin/燃
+```
+
+## 目录结构
+
+```
+RanLanguage/
+├── 运行                     # 源码版启动脚本
+├── 燃.py                    # 打包生成的单文件解释器
+├── Makefile                 # 打包并安装到 ~/bin/燃
+├── 打包单文件.py             # 单文件打包脚本
+├── 协议                     # GPL-3.0-or-later 中文说明
+├── LICENSE                  # GNU 通用公共许可证第 3 版全文
+├── 源码/                    # 词法分析、语法分析、解释器等
+├── 模块/                    # 标准库模块（.模块）
+├── 测试/                    # 示例与回归脚本
+├── 文档/                    # 语法文档、开发文档
+└── 插件/vscode-燃语言        # 编辑器插件
+```
+
+## 许可
+
+本项目采用 **GNU 通用公共许可证第 3 版或更新版本**（GPL-3.0-or-later）授权。
+
+版权所有 (C) 2026 Afiredream（有梦当燃）。完整条款见 [LICENSE](LICENSE)，中文说明见 [协议](协议)。

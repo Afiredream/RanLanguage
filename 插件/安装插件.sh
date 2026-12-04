@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# 燃梦中文语言 VSCode 插件安装脚本
+# 燃语言 VSCode 插件安装脚本
 #
 # 用法：
 #   ./安装插件.sh                自动探测编辑器并安装
@@ -16,8 +16,8 @@
 set -u
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PLUGIN_DIR="$SCRIPT_DIR/vscode-燃梦中文语言"
-PLUGIN_NAME="ranmeng-chinese-language"
+PLUGIN_DIR="$SCRIPT_DIR/vscode-燃语言"
+PLUGIN_NAME="ran-language"
 PLUGIN_VERSION="0.1.0"
 INSTALL_DIR_NAME="${PLUGIN_NAME}-${PLUGIN_VERSION}"
 
@@ -58,7 +58,7 @@ if [ ! -d "$PLUGIN_DIR" ]; then
     exit 1
 fi
 
-for REQUIRED in package.json syntaxes/ranmeng.tmLanguage.json \
+for REQUIRED in package.json syntaxes/ran.tmLanguage.json \
                 language-configuration/language-configuration.json; do
     if [ ! -f "$PLUGIN_DIR/$REQUIRED" ]; then
         错误 "插件缺少文件：$REQUIRED"
@@ -141,7 +141,7 @@ fi
 # ── 卸载模式 ──────────────────────────────────────────────
 
 if [ "$ACTION" = "uninstall" ]; then
-    提示 "卸载燃梦中文语言插件"
+    提示 "卸载燃语言插件"
     REMOVED=0
     for DIR in "${EXT_DIRS[@]}"; do
         for TARGET in "$DIR/$INSTALL_DIR_NAME" "$DIR/$PLUGIN_NAME"*/; do
@@ -242,7 +242,7 @@ fi
 
 # ── 开始安装 ──────────────────────────────────────────────
 
-提示 "安装燃梦中文语言插件"
+提示 "安装燃语言插件"
 
 INSTALLED_AT=""
 

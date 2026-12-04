@@ -1,10 +1,10 @@
 {
-  "name": "ranmeng-chinese-language",
-  "displayName": "燃梦中文语言",
-  "description": "燃梦中文语言（象语言）的语法高亮与语言配置",
+  "name": "ran-language",
+  "displayName": "燃语言",
+  "description": "燃语言（RanLanguage）的语法高亮与语言配置",
   "version": "0.1.0",
   "publisher": "afiredream",
-  "license": "MIT",
+  "license": "GPL-3.0-or-later",
   "engines": {
     "vscode": "^1.60.0"
   },
@@ -14,17 +14,17 @@
   "keywords": [
     "中文",
     "中文编程",
-    "燃梦",
-    "象语言"
+    "燃语言",
+    "RanLanguage"
   ],
   "contributes": {
     "languages": [
       {
-        "id": "ranmeng",
+        "id": "ran",
         "aliases": [
-          "燃梦中文语言",
-          "燃梦",
-          "ranmeng"
+          "燃语言",
+          "燃",
+          "ran"
         ],
         "extensions": [
           ".模块",
@@ -39,14 +39,14 @@
     ],
     "grammars": [
       {
-        "language": "ranmeng",
-        "scopeName": "source.ranmeng",
-        "path": "./syntaxes/ranmeng.tmLanguage.json"
+        "language": "ran",
+        "scopeName": "source.ran",
+        "path": "./syntaxes/ran.tmLanguage.json"
       }
     ]
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/Afiredream/ChineseCodeLanguage"
+    "url": "https://github.com/Afiredream/RanLanguage.git"
   }
 }

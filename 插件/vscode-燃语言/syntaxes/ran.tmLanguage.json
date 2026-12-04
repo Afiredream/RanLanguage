@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
-  "name": "燃梦中文语言",
-  "scopeName": "source.ranmeng",
+  "name": "燃语言",
+  "scopeName": "source.ran",
   "patterns": [
     {
       "include": "#注释"
@@ -48,11 +48,11 @@
       "patterns": [
         {
           "match": "#.*$",
-          "name": "comment.line.number-sign.ranmeng"
+          "name": "comment.line.number-sign.ran"
         },
         {
           "match": "//.*$",
-          "name": "comment.line.double-slash.ranmeng"
+          "name": "comment.line.double-slash.ran"
         }
       ]
     },
@@ -61,36 +61,36 @@
         {
           "begin": "\"",
           "end": "\"",
-          "name": "string.quoted.double.ranmeng",
+          "name": "string.quoted.double.ran",
           "patterns": []
         },
         {
           "begin": "'",
           "end": "'",
-          "name": "string.quoted.single.ranmeng",
+          "name": "string.quoted.single.ran",
           "patterns": []
         }
       ]
     },
     "数字": {
       "match": "(?<![\\w\\u4e00-\\u9fff])-?\\d+(\\.\\d+)?",
-      "name": "constant.numeric.ranmeng"
+      "name": "constant.numeric.ran"
     },
     "状态字面量": {
       "match": "(?<![\\w\\u4e00-\\u9fff])(真|假|True|False|None)(?![\\w\\u4e00-\\u9fff])",
-      "name": "constant.language.boolean.ranmeng"
+      "name": "constant.language.boolean.ran"
     },
     "定义语句": {
       "match": "^\\s*(类型|常量|变量|容量)\\s+([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*:\\s*([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)",
       "captures": {
         "1": {
-          "name": "storage.type.ranmeng"
+          "name": "storage.type.ran"
         },
         "2": {
-          "name": "entity.name.type.ranmeng"
+          "name": "entity.name.type.ran"
         },
         "3": {
-          "name": "variable.other.ranmeng"
+          "name": "variable.other.ran"
         }
       }
     },
@@ -98,13 +98,13 @@
       "match": "^\\s*(函数|模型|导出)\\s+(?:([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*:\\s*)?([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*\\(",
       "captures": {
         "1": {
-          "name": "storage.type.function.ranmeng"
+          "name": "storage.type.function.ran"
         },
         "2": {
-          "name": "entity.name.type.ranmeng"
+          "name": "entity.name.type.ran"
         },
         "3": {
-          "name": "entity.name.function.ranmeng"
+          "name": "entity.name.function.ran"
         }
       }
     },
@@ -114,10 +114,10 @@
           "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*:\\s*([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)",
           "captures": {
             "1": {
-              "name": "entity.name.type.ranmeng"
+              "name": "entity.name.type.ran"
             },
             "2": {
-              "name": "variable.parameter.ranmeng"
+              "name": "variable.parameter.ran"
             }
           }
         },
@@ -125,10 +125,10 @@
           "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\.\\.\\.)",
           "captures": {
             "1": {
-              "name": "variable.parameter.ranmeng"
+              "name": "variable.parameter.ran"
             },
             "2": {
-              "name": "keyword.operator.ranmeng"
+              "name": "keyword.operator.ran"
             }
           }
         }
@@ -138,7 +138,7 @@
       "patterns": [
         {
           "match": "\\b(如果|或者|否则|循环|执行)\\b",
-          "name": "keyword.control.ranmeng"
+          "name": "keyword.control.ran"
         }
       ]
     },
@@ -146,31 +146,31 @@
       "patterns": [
         {
           "match": "\\b(导入|导出)\\b",
-          "name": "keyword.control.import.ranmeng"
+          "name": "keyword.control.import.ran"
         },
         {
           "match": "\\b(命名|选择)\\b",
-          "name": "keyword.other.import-modifier.ranmeng"
+          "name": "keyword.other.import-modifier.ran"
         }
       ]
     },
     "返回语句": {
       "match": "\\b返回\\b",
-      "name": "keyword.control.flow.ranmeng"
+      "name": "keyword.control.flow.ran"
     },
     "运算符": {
       "patterns": [
         {
           "match": "\\.\\.\\.",
-          "name": "keyword.operator.spread.ranmeng"
+          "name": "keyword.operator.spread.ran"
         },
         {
           "match": "(<=|>=|==|!=|&&|\\|\\||\\+\\+|--|\\+=|-=|not\\b|and\\b|or\\b|in\\b)",
-          "name": "keyword.operator.ranmeng"
+          "name": "keyword.operator.ran"
         },
         {
           "match": "[+\\-*/%<>=!&|^~?]",
-          "name": "keyword.operator.ranmeng"
+          "name": "keyword.operator.ran"
         }
       ]
     },
@@ -180,10 +180,10 @@
           "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\()",
           "captures": {
             "1": {
-              "name": "support.function.ranmeng"
+              "name": "support.function.ran"
             },
             "2": {
-              "name": "punctuation.section.parens.begin.ranmeng"
+              "name": "punctuation.section.parens.begin.ran"
             }
           }
         }
@@ -191,45 +191,45 @@
     },
     "本地函数名": {
       "match": "\\b(终端输出|终端输入|文本长度|文本索引|文本拼接|修剪空白|正则查找)\\b",
-      "name": "support.function.builtin.ranmeng"
+      "name": "support.function.builtin.ran"
     },
     "标点": {
       "patterns": [
         {
           "match": "\\(",
-          "name": "punctuation.section.parens.begin.ranmeng"
+          "name": "punctuation.section.parens.begin.ran"
         },
         {
           "match": "\\)",
-          "name": "punctuation.section.parens.end.ranmeng"
+          "name": "punctuation.section.parens.end.ran"
         },
         {
           "match": "\\[",
-          "name": "punctuation.section.brackets.begin.ranmeng"
+          "name": "punctuation.section.brackets.begin.ran"
         },
         {
           "match": "\\]",
-          "name": "punctuation.section.brackets.end.ranmeng"
+          "name": "punctuation.section.brackets.end.ran"
         },
         {
           "match": "\\{",
-          "name": "punctuation.section.braces.begin.ranmeng"
+          "name": "punctuation.section.braces.begin.ran"
         },
         {
           "match": "\\}",
-          "name": "punctuation.section.braces.end.ranmeng"
+          "name": "punctuation.section.braces.end.ran"
         },
         {
           "match": ",",
-          "name": "punctuation.separator.comma.ranmeng"
+          "name": "punctuation.separator.comma.ran"
         },
         {
           "match": "[:=]",
-          "name": "punctuation.separator.key-value.ranmeng"
+          "name": "punctuation.separator.key-value.ran"
         },
         {
           "match": "\\.",
-          "name": "punctuation.accessor.ranmeng"
+          "name": "punctuation.accessor.ran"
         }
       ]
     }
