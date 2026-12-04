@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燃语言 · 语法 · 全局名称与标准库</title>
+<meta name="description" content="燃语言文档：一套用中文书写全部代码的编程语言。">
+<link rel="stylesheet" href="文档样式.css">
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">燃语言</div>
+  <div class="ver">用中文写程序 · 文档</div>
+  <div class="group">页面</div>
+  <a href="index.html">语法文档</a>
+  <a href="入门.html">语法 · 入门与基础</a>
+  <a href="语句与函数.html">语法 · 语句与函数</a>
+  <a href="参考.html">语法 · 全局名称与标准库</a>
+  <a href="使用.html">使用文档</a>
+  <div class="group">本页</div>
+  <div class="group">参考</div>
+  <a href="#10-全局名称"><span class="num">10</span>全局名称</a>
+  <a href="#11-内置函数"><span class="num">11</span>内置函数</a>
+  <a href="#12-标准库模块"><span class="num">12</span>标准库模块</a>
+
+  <div class="group related">相关</div>
+  <a href="https://github.com/Afiredream/RanLanguage">GitHub 仓库</a>
+  <a href="https://github.com/Afiredream/RanLanguage/blob/main/文档/开发文档.md">开发文档</a>
+</nav>
+
+<main>
+<div class="content">
+
+<header>
+  <h1>燃语言</h1>
+  <p>语法 · 全局名称与标准库 · 一套用中文书写全部代码的编程语言</p>
+</header>
+
+<p>本文档讲全局名称、内置函数与标准库模块。全部分页见 <a href="语法文档.md">语法文档</a>。</p>
+<h2 id="10-全局名称">10. 全局名称</h2>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>参数</code></td>
+<td>程序参数列表。<code>参数[1]</code> 读第一个，<code>参数[0]</code> 取出并删除第一个</td>
+</tr>
+<tr>
+<td><code>环境变量</code></td>
+<td>当前进程环境变量组成的对象</td>
+</tr>
+<tr>
+<td><code>操作系统</code></td>
+<td>系统名</td>
+</tr>
+<tr>
+<td><code>真</code> / <code>假</code></td>
+<td>状态值</td>
+</tr>
+<tr>
+<td><code>正无穷大</code> / <code>负无穷大</code></td>
+<td>浮点无穷</td>
+</tr>
+<tr>
+<td><code>空白文本</code></td>
+<td><code>""</code></td>
+</tr>
+</tbody>
+</table>
+<p>示例：</p>
+<pre><code class="language-燃">终端输出(参数)
+终端输出(环境变量[&quot;HOME&quot;])
+终端输出(环境变量.HOME)
+</code></pre>
+<p><code>导入 参数 命名 参数</code> 会用参数模块覆盖同名的 <code>参数</code> 变量，之后改用 <code>参数.全部()</code>、<code>参数.取(1)</code> 等。</p>
+<hr />
+<h2 id="11-内置函数">11. 内置函数</h2>
+<h3 id="111-终端">11.1 终端</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>终端输出(...)</code></td>
+<td>输出；参数里含对象时按缩进两格的 JSON 显示</td>
+</tr>
+<tr>
+<td><code>终端输入()</code></td>
+<td>读一行输入</td>
+</tr>
+</tbody>
+</table>
+<h3 id="112-文本">11.2 文本</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>文本长度(文本)</code></td>
+<td>字符个数</td>
+</tr>
+<tr>
+<td><code>文本索引(文本, 位置)</code></td>
+<td>第几个字符，从 1 开始</td>
+</tr>
+<tr>
+<td><code>文本拼接(...)</code></td>
+<td>拼接多个值</td>
+</tr>
+<tr>
+<td><code>编码长度(文本)</code></td>
+<td>UTF-8 字节数</td>
+</tr>
+<tr>
+<td><code>字符数量(值)</code></td>
+<td>字符或容器元素个数</td>
+</tr>
+<tr>
+<td><code>取子文本(文本, 起始, 长度)</code></td>
+<td>从 1 开始截取</td>
+</tr>
+<tr>
+<td><code>查找子文本(文本, 子文本)</code></td>
+<td>第一次出现的位置，找不到为 0</td>
+</tr>
+<tr>
+<td><code>是否包含(文本, 子文本)</code></td>
+<td>是否包含</td>
+</tr>
+<tr>
+<td><code>按分隔符分割(文本, 分隔符)</code></td>
+<td>拆成列表</td>
+</tr>
+<tr>
+<td><code>按分隔符连接(列表, 分隔符)</code></td>
+<td>拼成文本</td>
+</tr>
+<tr>
+<td><code>修剪空白</code> / <code>去除左端空白</code> / <code>去除右端空白</code></td>
+<td>去空白</td>
+</tr>
+<tr>
+<td><code>转大写</code> / <code>转小写</code> / <code>首字母大写</code></td>
+<td>大小写</td>
+</tr>
+<tr>
+<td><code>替换文本(文本, 旧, 新)</code></td>
+<td>替换</td>
+</tr>
+<tr>
+<td><code>开头是否</code> / <code>结尾是否</code></td>
+<td>前后缀判断</td>
+</tr>
+<tr>
+<td><code>反转文本(文本)</code></td>
+<td>反转</td>
+</tr>
+<tr>
+<td><code>是否为数字(文本)</code></td>
+<td>全数字判断</td>
+</tr>
+<tr>
+<td><code>正则查找(文本, 格式)</code></td>
+<td>返回所有匹配</td>
+</tr>
+<tr>
+<td><code>正则替换(文本, 格式, 新文本)</code></td>
+<td>正则替换</td>
+</tr>
+<tr>
+<td><code>规范文本(文本)</code></td>
+<td>压缩空白、全角标点转半角</td>
+</tr>
+</tbody>
+</table>
+<h3 id="113-路径">11.3 路径</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>路径拼接(...)</code></td>
+<td>拼接并补斜杠</td>
+</tr>
+<tr>
+<td><code>路径目录</code> / <code>路径名称</code> / <code>路径文件名</code> / <code>路径拓展</code></td>
+<td>取各部分</td>
+</tr>
+<tr>
+<td><code>路径规范</code></td>
+<td>处理 <code>.</code> 与 <code>..</code></td>
+</tr>
+<tr>
+<td><code>是否为绝对路径</code></td>
+<td>是否以 <code>/</code> 开头</td>
+</tr>
+<tr>
+<td><code>路径段</code> / <code>路径段前</code> / <code>路径层级</code></td>
+<td>分段与层级</td>
+</tr>
+<tr>
+<td><code>路径存在</code> / <code>是否为文件</code> / <code>是否为目录</code></td>
+<td>存在性判断</td>
+</tr>
+<tr>
+<td><code>绝对路径</code></td>
+<td>转绝对路径</td>
+</tr>
+<tr>
+<td><code>路径大小</code></td>
+<td>文件字节数</td>
+</tr>
+<tr>
+<td><code>删除路径</code></td>
+<td>删除文件</td>
+</tr>
+</tbody>
+</table>
+<h3 id="114-文件">11.4 文件</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>读取文件(路径)</code></td>
+<td>读全部文本</td>
+</tr>
+<tr>
+<td><code>写入文件(路径, 内容)</code></td>
+<td>覆盖写入</td>
+</tr>
+<tr>
+<td><code>追加文件(路径, 内容)</code></td>
+<td>追加</td>
+</tr>
+<tr>
+<td><code>复制文件</code> / <code>移动文件</code> / <code>删除文件</code></td>
+<td>文件操作</td>
+</tr>
+<tr>
+<td><code>读取对象文件</code> / <code>写入对象文件</code></td>
+<td>JSON 文件读写</td>
+</tr>
+</tbody>
+</table>
+<h3 id="115-对象">11.5 对象</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>对象取</code> / <code>对象设</code> / <code>对象有</code> / <code>对象删</code></td>
+<td>键操作</td>
+</tr>
+<tr>
+<td><code>对象键列表</code> / <code>对象值列表</code> / <code>对象项数</code></td>
+<td>遍历辅助</td>
+</tr>
+</tbody>
+</table>
+<h3 id="116-配置格式">11.6 配置格式</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>转JSON文本</code> / <code>解析JSON文本</code></td>
+<td>JSON</td>
+</tr>
+<tr>
+<td><code>解析INI文本</code> / <code>读取INI文件</code> / <code>生成INI文本</code> / <code>写入INI文件</code></td>
+<td>INI</td>
+</tr>
+<tr>
+<td><code>INI取段</code> / <code>INI取</code> / <code>INI设</code> / <code>INI删</code> / <code>INI有段</code> / <code>INI有键</code> / <code>INI段列表</code> / <code>INI键列表</code> / <code>INI转数字</code> / <code>INI转状态</code></td>
+<td>INI 辅助</td>
+</tr>
+<tr>
+<td><code>解析YAML文本</code> / <code>生成YAML文本</code></td>
+<td>YAML</td>
+</tr>
+<tr>
+<td><code>解析TOML文本</code> / <code>生成TOML文本</code></td>
+<td>TOML</td>
+</tr>
+<tr>
+<td><code>解析VDF文本</code> / <code>生成VDF文本</code></td>
+<td>VDF（Steam 配置）</td>
+</tr>
+<tr>
+<td><code>解析HTML文本</code> / <code>提取HTML文本</code> / <code>提取HTML属性</code> / <code>查找HTML元素</code> / <code>提取HTML标签文本</code> / <code>转义HTML文本</code> / <code>反转义HTML文本</code></td>
+<td>HTML（无对应模块）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="117-系统">11.7 系统</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>取得操作系统名称()</code></td>
+<td>系统名</td>
+</tr>
+<tr>
+<td><code>取程序参数()</code></td>
+<td>参数列表的副本</td>
+</tr>
+<tr>
+<td><code>取环境变量()</code></td>
+<td>环境变量对象</td>
+</tr>
+</tbody>
+</table>
+<h3 id="118-可直接使用的-python-内置">11.8 可直接使用的 Python 内置</h3>
+<pre><code>abs round min max sum pow divmod len repr ord chr format bin oct hex
+list sorted reversed enumerate zip range any all map filter open print
+int float bool str list tuple dict set
+</code></pre>
+<h3 id="119-可直接使用的标准库">11.9 可直接使用的标准库</h3>
+<pre><code>json  os  re  html  posixpath  configparser  math
+</code></pre>
+<p>例如 <code>json.dumps(对象, ensure_ascii=False)</code>、<code>math.sqrt(2)</code>。</p>
+<hr />
+<h2 id="12-标准库模块">12. 标准库模块</h2>
+<p>导入方式统一推荐：</p>
+<pre><code class="language-燃">导入 文本 命名 文本
+导入 数组 命名 数组
+导入 数学 命名 数学
+导入 路径 命名 路径
+导入 文件 命名 文件
+导入 对象 命名 对象
+导入 类型 命名 类型
+导入 模型 命名 模型
+导入 参数 命名 参数
+导入 链接                       // 模块名与函数名相同，平铺导入后直接写 链接(...)
+导入 配置 命名 配置
+导入 JSON 命名 JSON
+导入 INI 命名 INI
+导入 YAML 命名 YAML
+导入 TOML 命名 TOML
+导入 VDF 命名 VDF
+</code></pre>
+<h3 id="121-文本">12.1 文本</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>长短(文本)</code></td>
+<td>字符个数</td>
+</tr>
+<tr>
+<td><code>大小(文本)</code></td>
+<td>UTF-8 字节数</td>
+</tr>
+<tr>
+<td><code>索引(文本, 位置)</code></td>
+<td>第几个字符，从 1 开始</td>
+</tr>
+<tr>
+<td><code>拼接(文本...)</code></td>
+<td>拼接</td>
+</tr>
+<tr>
+<td><code>零值(文本)</code></td>
+<td>是否为空</td>
+</tr>
+<tr>
+<td><code>追加(文本, 内容)</code></td>
+<td>追加</td>
+</tr>
+<tr>
+<td><code>切割(文本, 开始, 结束)</code></td>
+<td>从 1 开始，含两端</td>
+</tr>
+<tr>
+<td><code>从前切割</code> / <code>从后切割</code></td>
+<td>取前/后若干字符</td>
+</tr>
+<tr>
+<td><code>开头匹配</code> / <code>结尾匹配</code></td>
+<td>前后缀判断</td>
+</tr>
+<tr>
+<td><code>查找(文本, 子串)</code></td>
+<td>位置，找不到为 0</td>
+</tr>
+<tr>
+<td><code>包含(文本, 子串)</code></td>
+<td>是否包含</td>
+</tr>
+<tr>
+<td><code>分割(文本, 分隔)</code></td>
+<td>拆成数组</td>
+</tr>
+<tr>
+<td><code>连接(数组, 分隔)</code></td>
+<td>拼成文本</td>
+</tr>
+<tr>
+<td><code>字母大写</code> / <code>字母小写</code> / <code>驼峰命名</code></td>
+<td>大小写转换</td>
+</tr>
+<tr>
+<td><code>去除两端空白</code></td>
+<td>去空白</td>
+</tr>
+<tr>
+<td><code>替换(文本, 旧, 新)</code></td>
+<td>替换</td>
+</tr>
+<tr>
+<td><code>规范(文本)</code></td>
+<td>压缩空白</td>
+</tr>
+<tr>
+<td><code>匹配(文本, 格式)</code></td>
+<td>正则匹配</td>
+</tr>
+</tbody>
+</table>
+<h3 id="122-数组">12.2 数组</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>长度(数组)</code></td>
+<td>元素个数</td>
+</tr>
+<tr>
+<td><code>索引(数组, 位置)</code></td>
+<td>从 1 开始</td>
+</tr>
+<tr>
+<td><code>拼接(数组...)</code></td>
+<td>合并</td>
+</tr>
+<tr>
+<td><code>切割(数组, 开始, 结束)</code></td>
+<td>从 1 开始，含两端</td>
+</tr>
+<tr>
+<td><code>截断(数组, 长度)</code></td>
+<td>保留开头若干项</td>
+</tr>
+<tr>
+<td><code>范围(数组, 开始, 结束)</code></td>
+<td>同切割</td>
+</tr>
+<tr>
+<td><code>片段(数组, 开始, 数量)</code></td>
+<td>从 1 开始取若干项</td>
+</tr>
+<tr>
+<td><code>查找(数组, 目标)</code></td>
+<td>位置，找不到为 0</td>
+</tr>
+<tr>
+<td><code>包含</code> / <code>开头</code> / <code>结尾</code></td>
+<td>判断</td>
+</tr>
+<tr>
+<td><code>追加</code> / <code>前置</code> / <code>删除</code> / <code>插入</code> / <code>修改</code></td>
+<td>返回新数组</td>
+</tr>
+<tr>
+<td><code>反转</code> / <code>去重</code> / <code>排序</code></td>
+<td>返回新数组</td>
+</tr>
+<tr>
+<td><code>首项</code> / <code>末项</code></td>
+<td>取首尾</td>
+</tr>
+<tr>
+<td><code>遍历(数组, 函数)</code></td>
+<td>逐项处理</td>
+</tr>
+<tr>
+<td><code>映射</code> / <code>筛选</code> / <code>归并</code></td>
+<td>函数式操作</td>
+</tr>
+<tr>
+<td><code>空白(数组)</code></td>
+<td>是否为空</td>
+</tr>
+</tbody>
+</table>
+<h3 id="123-数学">12.3 数学</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>自增(数字, 步长 = 1)</code> / <code>自减(...)</code></td>
+<td>加减</td>
+</tr>
+<tr>
+<td><code>整数</code> / <code>负数</code> / <code>正数</code> / <code>零值</code> / <code>自然数</code></td>
+<td>判断</td>
+</tr>
+<tr>
+<td><code>相等(数字...)</code></td>
+<td>是否全部相等</td>
+</tr>
+<tr>
+<td><code>正负(数字)</code></td>
+<td>1 / 0 / -1</td>
+</tr>
+<tr>
+<td><code>求和</code> / <code>求积</code> / <code>平均值</code> / <code>中位数</code> / <code>众数</code> / <code>极差</code> / <code>方差</code> / <code>标准差</code></td>
+<td>统计</td>
+</tr>
+<tr>
+<td><code>取倒数</code> / <code>取相反数</code> / <code>取绝对值</code></td>
+<td>变换</td>
+</tr>
+<tr>
+<td><code>向下取整</code> / <code>向上取整</code> / <code>向零取整</code> / <code>整数部分</code> / <code>小数部分</code> / <code>四舍五入</code></td>
+<td>取整</td>
+</tr>
+<tr>
+<td><code>幂方</code> / <code>平方</code> / <code>立方</code> / <code>开方</code> / <code>开平方</code> / <code>开立方</code></td>
+<td>幂与根</td>
+</tr>
+<tr>
+<td><code>对数</code> / <code>自然对数</code> / <code>对数十</code></td>
+<td>对数</td>
+</tr>
+<tr>
+<td><code>取最小值</code> / <code>取最大值</code></td>
+<td>极值</td>
+</tr>
+<tr>
+<td><code>阶乘</code> / <code>区间求和</code></td>
+<td>数列计算</td>
+</tr>
+<tr>
+<td><code>斐波那契</code> / <code>等差数列</code> / <code>等比数列</code></td>
+<td>数列</td>
+</tr>
+<tr>
+<td><code>小数点向右移</code> / <code>小数点向左移</code> / <code>三角形求斜边</code></td>
+<td>其他</td>
+</tr>
+</tbody>
+</table>
+<h3 id="124-路径">12.4 路径</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>拼接(基路径, 片段)</code></td>
+<td>拼接两段</td>
+</tr>
+<tr>
+<td><code>目录</code> / <code>上级</code> / <code>名称</code> / <code>文件名</code> / <code>拓展</code> / <code>替换拓展</code></td>
+<td>取部分</td>
+</tr>
+<tr>
+<td><code>规范</code></td>
+<td>规范化</td>
+</tr>
+<tr>
+<td><code>绝对</code> / <code>存在</code> / <code>是否文件</code> / <code>是否目录</code></td>
+<td>判断（<code>是文件</code> / <code>是目录</code> 是别名）</td>
+</tr>
+<tr>
+<td><code>分段</code> / <code>层级</code> / <code>大小</code></td>
+<td>信息</td>
+</tr>
+</tbody>
+</table>
+<h3 id="125-文件">12.5 文件</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>打开读取</code> / <code>打开写入</code> / <code>关闭</code></td>
+<td>文件对象</td>
+</tr>
+<tr>
+<td><code>读取</code> / <code>写入</code> / <code>追加</code></td>
+<td>文本读写</td>
+</tr>
+<tr>
+<td><code>复制</code> / <code>移动</code> / <code>删除</code></td>
+<td>文件操作</td>
+</tr>
+<tr>
+<td><code>存在</code> / <code>是文件</code> / <code>是目录</code> / <code>大小</code></td>
+<td>信息</td>
+</tr>
+<tr>
+<td><code>扩展名</code> / <code>文件名</code></td>
+<td>路径部分</td>
+</tr>
+</tbody>
+</table>
+<h3 id="126-对象">12.6 对象</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>读取文件</code> / <code>写入文件</code> / <code>写入紧凑</code></td>
+<td>JSON 文件</td>
+</tr>
+<tr>
+<td><code>转文本</code> / <code>转紧凑</code> / <code>解析</code></td>
+<td>JSON 文本</td>
+</tr>
+<tr>
+<td><code>取</code> / <code>设</code> / <code>删</code> / <code>有</code></td>
+<td>键操作</td>
+</tr>
+<tr>
+<td><code>空白</code> / <code>键列表</code> / <code>值列表</code> / <code>项数</code></td>
+<td>信息</td>
+</tr>
+</tbody>
+</table>
+<h3 id="127-类型">12.7 类型</h3>
+<p>提供示例构造函数与类型判断：</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>人(名字, 年龄)</code> / <code>点(x, y)</code> / <code>尺寸(宽, 高)</code> / <code>矩形(原点, 大小)</code></td>
+<td>示例构造函数</td>
+</tr>
+<tr>
+<td><code>是文本</code> / <code>是数字</code> / <code>是数字文本</code> / <code>是状态</code> / <code>是数组</code> / <code>是对象</code> / <code>是空</code></td>
+<td>类型判断</td>
+</tr>
+<tr>
+<td><code>转文本</code> / <code>转数字</code> / <code>类型名</code></td>
+<td>转换</td>
+</tr>
+</tbody>
+</table>
+<h3 id="128-模型">12.8 模型</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>模型(参数...)</code></td>
+<td>通用类封装体</td>
+</tr>
+<tr>
+<td><code>新建(对象)</code></td>
+<td>浅复制实例</td>
+</tr>
+<tr>
+<td><code>取</code> / <code>设</code> / <code>有</code></td>
+<td>字段操作</td>
+</tr>
+<tr>
+<td><code>是对象</code> / <code>转文本</code></td>
+<td>判断与显示</td>
+</tr>
+</tbody>
+</table>
+<h3 id="129-参数">12.9 参数</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>全部()</code></td>
+<td>全部参数数组</td>
+</tr>
+<tr>
+<td><code>个数()</code></td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td><code>取(位置, 缺省 = "")</code></td>
+<td>第几个参数，从 1 开始</td>
+</tr>
+<tr>
+<td><code>有(位置)</code></td>
+<td>是否存在</td>
+</tr>
+<tr>
+<td><code>含(值)</code></td>
+<td>是否包含</td>
+</tr>
+<tr>
+<td><code>查找(值)</code></td>
+<td>位置，找不到为 0</td>
+</tr>
+<tr>
+<td><code>转文本(分隔 = " ")</code></td>
+<td>拼接成文本</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1210-链接">12.10 链接</h3>
+<pre><code class="language-燃">导入 链接
+
+变量 对象:u = 链接(&quot;https://张三:口令@example.com:8080/文档?name=张三#章节&quot;)
+终端输出(u.域名)
+终端输出(u.参数.name)
+终端输出(u.链接())
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>链接(文本)</code></td>
+<td>解析 URL，返回链接对象</td>
+</tr>
+</tbody>
+</table>
+<p>说明：模块名与函数名都叫 <code>链接</code>，推荐直接 <code>导入 链接</code>，调用 <code>链接(...)</code>。如果写成 <code>导入 链接 命名 链接</code>，则必须通过 <code>链接.链接(...)</code> 调用。</p>
+<p>链接对象字段：<code>协议</code>、<code>账号</code>、<code>密码</code>、<code>域名</code>、<code>主机</code>、<code>端口</code>、<code>路径</code>、<code>参数</code>、<code>锚点</code>、<code>链接()</code>。</p>
+<p><code>参数</code> 是对象，可直接读写，也可调用 <code>参数.删除(名)</code>、<code>参数.查询()</code>。</p>
+<h3 id="1211-配置ini">12.11 配置（INI）</h3>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>读取(路径)</code> / <code>写入(路径, 对象)</code></td>
+<td>文件读写</td>
+</tr>
+<tr>
+<td><code>解析(文本)</code> / <code>转文本(对象)</code></td>
+<td>文本转换</td>
+</tr>
+<tr>
+<td><code>取段</code> / <code>取</code> / <code>取数字</code> / <code>取真假</code></td>
+<td>读取</td>
+</tr>
+<tr>
+<td><code>设</code> / <code>删键</code> / <code>删段</code></td>
+<td>修改</td>
+</tr>
+<tr>
+<td><code>有段</code> / <code>有键</code> / <code>段列表</code> / <code>键列表</code></td>
+<td>信息</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1212-json-ini-yaml-toml-vdf">12.12 JSON / INI / YAML / TOML / VDF</h3>
+<p>这五个模块使用同一套 API：</p>
+<table>
+<thead>
+<tr>
+<th>函数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>读取(路径)</code></td>
+<td>读文件；不存在返回 <code>{}</code></td>
+</tr>
+<tr>
+<td><code>覆写(路径, 对象)</code></td>
+<td>写文件，成功返回 <code>真</code></td>
+</tr>
+<tr>
+<td><code>解析(文本)</code></td>
+<td>文本转对象；空文本返回 <code>{}</code></td>
+</tr>
+<tr>
+<td><code>生成(对象)</code></td>
+<td>对象转文本</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-燃">导入 JSON 命名 JSON
+变量 对象:数据 = JSON.解析('{&quot;名字&quot;: &quot;张三&quot;, &quot;年龄&quot;: 23}')
+终端输出(数据[&quot;名字&quot;])
+终端输出(JSON.生成(数据))
+</code></pre>
+<p>说明：</p>
+<ul>
+<li>TOML 的非 ASCII 键必须加引号，如 <code>"名字" = "张三"</code>、<code>["服务器"]</code>。</li>
+<li>VDF 的值全部是字符串，数字也会以文本形式保存。</li>
+<li>INI 关闭了插值、保留键名大小写，支持 <code>#</code> 与 <code>;</code> 注释。</li>
+</ul>
+
+<footer>
+  <p>燃语言 · GPL-3.0-or-later · <a href="https://github.com/Afiredream/RanLanguage">GitHub</a> · 本页由 <a href="https://github.com/Afiredream/RanLanguage/blob/main/文档/语法文档 参考.md">语法文档 参考.md</a> 生成</p>
+</footer>
+
+</div>
+</main>
+</div>
+</body>
+</html>

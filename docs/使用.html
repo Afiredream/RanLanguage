@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燃语言 · 使用文档</title>
+<meta name="description" content="燃语言文档：一套用中文书写全部代码的编程语言。">
+<link rel="stylesheet" href="文档样式.css">
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">燃语言</div>
+  <div class="ver">用中文写程序 · 文档</div>
+  <div class="group">页面</div>
+  <a href="index.html">语法文档</a>
+  <a href="入门.html">语法 · 入门与基础</a>
+  <a href="语句与函数.html">语法 · 语句与函数</a>
+  <a href="参考.html">语法 · 全局名称与标准库</a>
+  <a href="使用.html">使用文档</a>
+  <div class="group">本页</div>
+  <div class="group">参考</div>
+  <a href="#13-命令行与交互终端"><span class="num">13</span>命令行与交互终端</a>
+  <a href="#14-综合示例"><span class="num">14</span>综合示例</a>
+  <a href="#15-注意事项与已知限制"><span class="num">15</span>注意事项与已知限制</a>
+
+  <div class="group related">相关</div>
+  <a href="https://github.com/Afiredream/RanLanguage">GitHub 仓库</a>
+  <a href="https://github.com/Afiredream/RanLanguage/blob/main/文档/开发文档.md">开发文档</a>
+</nav>
+
+<main>
+<div class="content">
+
+<header>
+  <h1>燃语言</h1>
+  <p>使用文档 · 一套用中文书写全部代码的编程语言</p>
+</header>
+
+<p>本文档是「语法文档」的续篇，讲运行器、交互终端、综合示例与已知限制。
+语言语法见 <a href="语法文档.md">语法文档</a>：
+<a href="语法文档%20入门.md">入门</a> · <a href="语法文档%20语句与函数.md">语句与函数</a> · <a href="语法文档%20参考.md">参考</a>。</p>
+<h2 id="13-命令行与交互终端">13. 命令行与交互终端</h2>
+<h3 id="131-运行器">13.1 运行器</h3>
+<pre><code class="language-bash">燃 文件                      # 运行文件
+燃 --调试 文件               # 输出词元与语法树（生成 .token / .json）
+燃 -e '代码'                 # 直接执行
+燃 --帮助                    # 显示帮助
+燃 文件 甲 乙                # 脚本参数：参数 = [&quot;甲&quot;, &quot;乙&quot;]
+</code></pre>
+<p><code>-e</code> 时，第一个位置参数也算脚本参数：</p>
+<pre><code class="language-bash">燃 -e '终端输出(参数)' 甲 乙
+</code></pre>
+<h3 id="132-交互终端">13.2 交互终端</h3>
+<p>不带文件参数时进入交互终端，支持：</p>
+<pre><code>:帮助  :退出  :清空  :变量  :函数  :运行 路径  :调试
+</code></pre>
+<p>定义会跨行保留，多行定义会自动等待 <code>}</code>。</p>
+<hr />
+<h2 id="14-综合示例">14. 综合示例</h2>
+<pre><code class="language-燃">导入 路径 命名 路径
+导入 文件 命名 文件
+导入 JSON 命名 JSON
+
+变量 文本:家 = 环境变量.HOME
+变量 文本:配置路径 = 路径.拼接(&quot;/tmp&quot;, &quot;燃示例配置.json&quot;)
+
+函数 对象:读配置(文本:路径) {
+    如果(!路径.是否文件(路径)) {
+        返回 {}
+    }
+    返回 JSON.读取(路径)
+}
+
+变量 对象:配置 = 读配置(配置路径)
+
+如果(配置.主题 == &quot;&quot;) {
+    配置.主题 = &quot;浅色&quot;
+}
+
+对于 (键, 值, 配置) {
+    终端输出(&quot;${键} = ${值}&quot;)
+}
+
+JSON.覆写(配置路径, 配置)
+</code></pre>
+<hr />
+<h2 id="15-注意事项与已知限制">15. 注意事项与已知限制</h2>
+<ol>
+<li><strong>函数定义必须写 <code>函数</code>。</strong> 省略关键字的定义不再支持。</li>
+<li><strong>下标有两套基数。</strong> 字面数字从 1 开始，变量下标从 0 开始；<code>a[0]</code> 会取最后一个元素。写循环时通常用 <code>i = 0</code> 配合 <code>a[i]</code>。</li>
+<li><strong>切片按底层规则。</strong> <code>a[1:3]</code> 从 0 开始且不含终点。</li>
+<li><strong><code>常量</code> / <code>容量</code> 未做写保护。</strong> 只有内置全局常量不可修改。</li>
+<li><strong>关键字参数只对内置函数与标准库生效。</strong> 用户函数写 <code>f(a=1)</code> 不会按名字绑定，参数会被丢弃。</li>
+<li><strong><code>${}</code> 只识别变量名。</strong> 不支持 <code>${表达式}</code> 或 <code>${对象.字段}</code>。</li>
+<li><strong><code>//</code> 是注释。</strong> 两个连续斜杠不会表示整除。</li>
+<li><strong>位运算尚未实现。</strong> <code>&amp;</code> <code>|</code> <code>^</code> <code>~</code> <code>&lt;&lt;</code> <code>&gt;&gt;</code> 不能参与运算。</li>
+<li><strong><code>-=</code> 尚未实现。</strong> 使用 <code>x--</code> 或 <code>x = x - 1</code>。</li>
+<li><strong>管道不能写进实参。</strong> <code>f(x|g())</code> 不支持；请先赋值给变量。</li>
+<li><strong>模块导入不支持绝对路径。</strong> 使用模块名或 <code>./</code>、<code>../</code> 开头的相对路径。</li>
+<li><strong>类型检查只发生在外部调用。</strong> 模块内部互相调用不检查；未知类型名不检查。</li>
+<li><strong>多传的实参被忽略。</strong> 需要收集时使用 <code>名称...</code>。</li>
+<li><strong><code>无</code> 在条件里为真。</strong> 存在性判断请用 <code>表[键]</code>（缺键返回空文本）或 <code>表.get(键, "")</code>。</li>
+<li><strong>模块只加载一次。</strong> 同一次运行中修改模块文件不会重新加载。</li>
+<li><strong>别名导入后不要直接调用模块名。</strong> <code>导入 链接 命名 链接</code> 之后应写 <code>链接.链接(...)</code>；直接写 <code>链接(...)</code> 不会调用到导出函数。模块名与函数名相同时，优先用不带别名的 <code>导入 链接</code>。</li>
+</ol>
+
+<footer>
+  <p>燃语言 · GPL-3.0-or-later · <a href="https://github.com/Afiredream/RanLanguage">GitHub</a> · 本页由 <a href="https://github.com/Afiredream/RanLanguage/blob/main/文档/使用文档.md">使用文档.md</a> 生成</p>
+</footer>
+
+</div>
+</main>
+</div>
+</body>
+</html>

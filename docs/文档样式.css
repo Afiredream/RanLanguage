@@ -1,0 +1,89 @@
+  :root {
+    --bg: #0d1218; --panel: #151c25; --panel2: #1c2530;
+    --border: #28323f; --text: #d8e0ea; --dim: #8b9aab;
+    --accent: #5ec8f0; --accent2: #f0b45e; --green: #7ddc9a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.8; font-size: 15px;
+  }
+  code, pre { font-family: "JetBrains Mono", "Cascadia Code", Consolas, "Noto Sans Mono CJK SC", monospace; }
+  .wrap { display: flex; max-width: 1320px; margin: 0 auto; }
+
+  /* 侧边栏 */
+  nav {
+    position: sticky; top: 0; height: 100vh; width: 248px; flex-shrink: 0;
+    padding: 26px 16px 32px; overflow-y: auto; border-right: 1px solid var(--border);
+  }
+  nav .brand { font-size: 18px; font-weight: 700; color: var(--accent); letter-spacing: .5px; }
+  nav .ver { font-size: 12px; color: var(--dim); margin: 2px 0 22px; }
+  nav .group { margin: 20px 0 6px; font-size: 11px; color: #5e6d7e; letter-spacing: 2px; }
+  nav a {
+    display: flex; align-items: baseline; gap: 8px; padding: 6px 10px;
+    color: var(--dim); text-decoration: none; border-radius: 6px; font-size: 13.5px;
+  }
+  nav a:hover { background: var(--panel2); color: var(--accent); }
+  nav a .num { color: #5e6d7e; font-size: 11px; min-width: 14px; }
+  nav a.sub { padding-left: 24px; font-size: 12.5px; }
+  nav .related { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+  /* 正文 */
+  main { flex: 1; min-width: 0; padding: 48px 56px 100px; }
+  .content { max-width: 920px; }
+  header { margin-bottom: 36px; }
+  header h1 { font-size: 36px; line-height: 1.2; margin: 0 0 8px; letter-spacing: 1px; }
+  header p { color: var(--dim); margin: 0; }
+
+  h2 {
+    font-size: 24px; margin: 56px 0 18px; padding-bottom: 10px;
+    border-bottom: 2px solid var(--border); scroll-margin-top: 24px;
+  }
+  h3 { font-size: 18px; margin: 32px 0 10px; color: var(--accent); scroll-margin-top: 24px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  strong { color: #fff; font-weight: 600; }
+  ul, ol { margin: 0 0 16px; padding-left: 1.7em; }
+  li { margin: 4px 0; }
+  li > p { margin: 0; }
+  hr { border: 0; border-top: 1px solid var(--border); margin: 34px 0; }
+  blockquote {
+    margin: 18px 0; padding: 12px 16px; border-left: 3px solid var(--accent);
+    background: rgba(94, 200, 240, .07); border-radius: 0 8px 8px 0; color: var(--dim);
+  }
+  blockquote p { margin: 0; }
+
+  code {
+    background: var(--panel2); padding: 2px 6px; border-radius: 4px;
+    font-size: .88em; color: var(--accent2);
+  }
+  pre {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 18px; overflow-x: auto; margin: 14px 0 22px; font-size: 13.5px;
+    line-height: 1.7;
+  }
+  pre code { background: none; padding: 0; color: var(--text); font-size: inherit; }
+
+  table { width: 100%; border-collapse: collapse; margin: 14px 0 24px; font-size: 14px; }
+  th, td {
+    text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border);
+    vertical-align: top; overflow-wrap: anywhere;
+  }
+  th { color: var(--dim); font-weight: 500; font-size: 13px; }
+  tbody tr:hover { background: rgba(255, 255, 255, .02); }
+
+  footer {
+    margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border);
+    color: var(--dim); font-size: 13px;
+  }
+  footer a { color: var(--dim); }
+
+  @media (max-width: 900px) {
+    nav { display: none; }
+    main { padding: 28px 20px 72px; }
+    header h1 { font-size: 30px; }
+    h2 { font-size: 21px; }
+  }

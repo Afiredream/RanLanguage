@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>燃语言 · 语法 · 语句与函数</title>
+<meta name="description" content="燃语言文档：一套用中文书写全部代码的编程语言。">
+<link rel="stylesheet" href="文档样式.css">
+</head>
+<body>
+<div class="wrap">
+
+<nav>
+  <div class="brand">燃语言</div>
+  <div class="ver">用中文写程序 · 文档</div>
+  <div class="group">页面</div>
+  <a href="index.html">语法文档</a>
+  <a href="入门.html">语法 · 入门与基础</a>
+  <a href="语句与函数.html">语法 · 语句与函数</a>
+  <a href="参考.html">语法 · 全局名称与标准库</a>
+  <a href="使用.html">使用文档</a>
+  <div class="group">本页</div>
+  <div class="group">语法</div>
+  <a href="#5-表达式"><span class="num">5</span>表达式</a>
+  <a href="#6-语句"><span class="num">6</span>语句</a>
+  <a href="#7-函数"><span class="num">7</span>函数</a>
+  <a href="#8-模型与封装"><span class="num">8</span>模型与封装</a>
+  <a href="#9-模块"><span class="num">9</span>模块</a>
+
+  <div class="group related">相关</div>
+  <a href="https://github.com/Afiredream/RanLanguage">GitHub 仓库</a>
+  <a href="https://github.com/Afiredream/RanLanguage/blob/main/文档/开发文档.md">开发文档</a>
+</nav>
+
+<main>
+<div class="content">
+
+<header>
+  <h1>燃语言</h1>
+  <p>语法 · 语句与函数 · 一套用中文书写全部代码的编程语言</p>
+</header>
+
+<p>本文档讲语句、函数、模型与模块。全部分页见 <a href="语法文档.md">语法文档</a>。</p>
+<h2 id="5-表达式">5. 表达式</h2>
+<h3 id="51-优先级">5.1 优先级</h3>
+<p>从低到高：</p>
+<ol>
+<li>逻辑 <code>&amp;&amp;</code> <code>||</code> <code>and</code> <code>or</code></li>
+<li>成员 <code>in</code></li>
+<li>比较 <code>==</code> <code>!=</code> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code></li>
+<li>加减 <code>+</code> <code>-</code></li>
+<li>乘除 <code>*</code> <code>/</code> <code>%</code></li>
+<li>一元 <code>!</code> <code>not</code>、负号 <code>-</code></li>
+<li>成员访问 <code>.</code>、下标 <code>[]</code>、调用 <code>()</code></li>
+</ol>
+<p>比较运算返回状态值；逻辑运算采用短路求值，返回参与运算的值本身。</p>
+<h3 id="52-算术">5.2 算术</h3>
+<pre><code class="language-燃">终端输出(1 + 2)        // 3
+终端输出(7 % 3)        // 1
+终端输出(&quot;甲&quot; + &quot;乙&quot;)  // 甲乙
+终端输出([1] + [2])    // [1, 2]
+</code></pre>
+<p><code>+</code> 对文本是拼接、对列表是合并；类型不匹配时会打印错误并得到 <code>None</code>。</p>
+<h3 id="53-比较与成员">5.3 比较与成员</h3>
+<pre><code class="language-燃">如果(年龄 &gt;= 18 and 名字 != &quot;&quot;) { ... }
+如果(&quot;甲&quot; in [&quot;甲&quot;, &quot;乙&quot;]) { ... }
+如果(&quot;书&quot; in &quot;书包&quot;) { ... }
+</code></pre>
+<h3 id="54-取反">5.4 取反</h3>
+<pre><code class="language-燃">如果(!完成) { ... }
+如果(not 完成) { ... }
+</code></pre>
+<h3 id="55-下标与切片">5.5 下标与切片</h3>
+<pre><code class="language-燃">终端输出(列表[1])        // 第 1 个元素（字面量下标从 1 开始）
+变量 数字:i = 0
+终端输出(列表[i])        // 变量下标从 0 开始
+终端输出(文本[2])        // 第 2 个字符
+终端输出(文本[1:3])      // 切片：按底层规则，从 0 开始、不含终点
+</code></pre>
+<p>需要特别注意的既有行为：</p>
+<ul>
+<li><strong>字面数字下标</strong>从 1 开始：<code>a[1]</code> 是第一个元素。</li>
+<li><strong>变量下标</strong>从 0 开始：<code>i = 0; a[i]</code> 是第一个元素。</li>
+<li>字面量 <code>a[0]</code> 会按底层 <code>-1</code> 处理，得到最后一个元素。</li>
+<li>切片 <code>[起:止]</code> 使用底层规则：从 0 开始数，不含终点。</li>
+<li>对象的数字键会自动转成文本：<code>表[0]</code> 等价于 <code>表["0"]</code>。</li>
+</ul>
+<h3 id="56-成员访问">5.6 成员访问</h3>
+<pre><code class="language-燃">终端输出(配置.主机)
+终端输出(库.libraryfolders.0.path)     // 数字键也能用点访问
+终端输出(库[&quot;libraryfolders&quot;][&quot;1&quot;][&quot;path&quot;])
+</code></pre>
+<p>键里含空格、<code>-</code>、<code>.</code> 等特殊字符时只能用下标。</p>
+<p>文本、列表、字典等值还可以直接调用底层方法，例如：</p>
+<pre><code class="language-燃">终端输出(&quot;abc&quot;.upper())          // ABC
+变量 对象:表 = {&quot;甲&quot;: 1}
+终端输出(表.get(&quot;乙&quot;, 0))         // 0
+变量 数组:a = [1, 2]
+a.append(3)                       // 原地追加
+终端输出(a)                       // [1, 2, 3]
+</code></pre>
+<h3 id="57-管道">5.7 管道</h3>
+<p>把左边的值作为右边调用的第一个参数：</p>
+<pre><code class="language-燃">导入 文本 命名 文本
+
+变量 数组:各段 = &quot;a,b,c&quot;|文本.分割(&quot;,&quot;)
+变量 文本:结果 = &quot;  你好  &quot;|文本.去除两端空白()|文本.字母大写()
+</code></pre>
+<p>管道可以写在赋值右侧、<code>返回</code> 后面等数据位置；<strong>不能直接写在函数调用的实参里</strong>。</p>
+<h3 id="58-函数作为值">5.8 函数作为值</h3>
+<p>函数名可以当作值传递：</p>
+<pre><code class="language-燃">函数 数字:加一(数字:x) { 返回 x + 1 }
+
+函数 数字:应用(任意:f, 数字:x) {
+    返回 f(x)
+}
+
+终端输出(应用(加一, 41))       // 42
+</code></pre>
+<hr />
+<h2 id="6-语句">6. 语句</h2>
+<h3 id="61-条件">6.1 条件</h3>
+<pre><code class="language-燃">如果(成绩 &gt;= 90) {
+    终端输出(&quot;优秀&quot;)
+}
+或者(成绩 &gt;= 60) {
+    终端输出(&quot;及格&quot;)
+}
+或者(成绩 &gt;= 30) {
+    终端输出(&quot;补考&quot;)
+}
+否则 {
+    终端输出(&quot;不及格&quot;)
+}
+</code></pre>
+<ul>
+<li><code>如果</code> 后面可以跟任意多个 <code>或者</code>。</li>
+<li><code>否则</code> 不需要括号，条件恒成立。</li>
+<li>单行写法也支持：<code>如果(x &gt; 0) { 终端输出(x) }</code>。</li>
+</ul>
+<h3 id="62-循环">6.2 循环</h3>
+<p><code>循环</code> 后面写条件时按条件循环；不写括号（<code>循环 { }</code>）或写空括号（<code>循环()</code>）都是无限循环。</p>
+<p>三种写法：</p>
+<pre><code class="language-燃">// 1. 条件循环
+变量 数字:i = 1
+循环(i &lt;= 3) {
+    终端输出(i)
+    i++
+}
+
+// 2. 无限循环，靠 跳出 结束
+循环() {
+    如果(i &gt; 5) { 跳出 }
+    i++
+}
+
+// 3. 省略括号，同样是无限循环
+循环 {
+    跳出
+}
+</code></pre>
+<h3 id="63-对于">6.3 对于</h3>
+<pre><code class="language-燃">// 对象：键、值
+变量 对象:表 = {&quot;甲&quot;: 1, &quot;乙&quot;: 2}
+对于 (键, 值, 表) {
+    终端输出(&quot;${键} = ${值}&quot;)
+}
+
+// 数组 / 文本：序号（从 1 开始）、元素
+变量 数组:列 = [&quot;a&quot;, &quot;b&quot;]
+对于 (序号, 元素, 列) {
+    终端输出(&quot;${序号}:${元素}&quot;)
+}
+</code></pre>
+<p>循环体里可以修改值，也可以 <code>跳出</code> / <code>继续</code>。</p>
+<h3 id="64-继续跳出退出返回">6.4 继续、跳出、退出、返回</h3>
+<table>
+<thead>
+<tr>
+<th>语句</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>继续</code></td>
+<td>跳过本轮，进入下一轮（最内层循环）</td>
+</tr>
+<tr>
+<td><code>跳出</code></td>
+<td>结束最内层循环</td>
+</tr>
+<tr>
+<td><code>退出</code></td>
+<td>立刻结束整个程序</td>
+</tr>
+<tr>
+<td><code>返回 值</code></td>
+<td>从函数返回一个值；必须带值，不返回值时直接省略 <code>返回</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="65-短路写法">6.5 短路写法</h3>
+<p>条件成立时才执行后面的动作，适合写提前返回：</p>
+<pre><code class="language-燃">为空 || 返回 真
+上限 &lt;= 0 &amp;&amp; 返回 0
+甲 &gt; 0 &amp;&amp; 计数 = 甲
+乙 == &quot;&quot; &amp;&amp; 序号++
+</code></pre>
+<p><code>&amp;&amp;</code> 与 <code>||</code> 在语句位置效果相同，选读起来顺的即可。</p>
+<p>短路赋值和普通赋值一样写在<strong>当前作用域</strong>：在函数里给外层变量赋值会新建同名局部变量，不会改动外层原值（详见 7.6）。</p>
+<p><code>继续</code> / <code>跳出</code> 只能写在 <code>循环</code> 或 <code>对于</code> 内部；写在外层会中断程序。</p>
+<hr />
+<h2 id="7-函数">7. 函数</h2>
+<h3 id="71-定义">7.1 定义</h3>
+<pre><code class="language-燃">函数 返回类型:函数名(参数) {
+    语句
+}
+</code></pre>
+<p>返回类型可以省略：</p>
+<pre><code class="language-燃">函数 问候(文本:谁) {
+    终端输出(&quot;你好，&quot; + 谁)
+}
+</code></pre>
+<p><code>函数</code> 关键字必须写。</p>
+<h3 id="72-参数">7.2 参数</h3>
+<pre><code class="language-燃">函数 文本:拼接(文本:左, 文本:右 = &quot;尾&quot;) {
+    返回 左 + 右
+}
+</code></pre>
+<ul>
+<li>写成 <code>类型:名称</code>，类型可省略。</li>
+<li><code>= 值</code> 给默认值；少传时使用默认值，没有默认值则补 <code>""</code>。</li>
+<li>多传的位置参数会被忽略。</li>
+</ul>
+<h3 id="73-收集参数与展开">7.3 收集参数与展开</h3>
+<pre><code class="language-燃">函数 数字:总计(数字:项...) {
+    变量 数字:和 = 0
+    对于 (序号, 值, 项) {
+        和 += 值
+    }
+    返回 和
+}
+
+函数 数字:转发(数字:项...) {
+    返回 总计(项...)
+}
+
+终端输出(总计(1, 2, 3))    // 6
+终端输出(转发(4, 5))        // 9
+</code></pre>
+<ul>
+<li><code>名称...</code> 只能放在参数列表最后。</li>
+<li>调用时写 <code>名称...</code> 会把收集到的数组展开成多个实参。</li>
+</ul>
+<h3 id="74-匿名函数">7.4 匿名函数</h3>
+<p>只能出现在实参位置：</p>
+<pre><code class="language-燃">函数 数字:应用(任意:f, 数字:x) {
+    返回 f(x)
+}
+
+终端输出(应用((数字:v) { 返回 v * 2 }, 21))   // 42
+</code></pre>
+<h3 id="75-返回值">7.5 返回值</h3>
+<ul>
+<li>执行到 <code>返回</code> 立即结束当前函数。</li>
+<li><code>返回</code> 后面必须跟一个值；不返回值时省略 <code>返回</code> 即可，函数自然结束。</li>
+<li>没有 <code>返回</code> 的函数得到 <code>None</code>。</li>
+<li>在语句位置调用有返回值的函数且不使用结果时，解释器会打印提示。</li>
+</ul>
+<h3 id="76-作用域">7.6 作用域</h3>
+<ul>
+<li>函数有自己的局部变量表，按父作用域逐层查找外部变量。</li>
+<li>修改外部变量时，若该变量在当前函数内没有定义，会写入当前作用域（不会修改外层同名变量）。</li>
+<li>对象和列表是引用值，函数内修改字段/元素会影响外部。</li>
+</ul>
+<hr />
+<h2 id="8-模型与封装">8. 模型与封装</h2>
+<h3 id="81-用模型封装实现类">8.1 用「模型」封装实现类</h3>
+<pre><code class="language-燃">导入 模型 命名 模型
+
+函数 模型:人(文本:名字, 数字:年龄) {
+    自己.姓名 = 名字
+    自己.岁数 = 年龄
+}
+
+变量 对象:p = 人(&quot;张三&quot;, 23)
+终端输出(p.姓名)
+</code></pre>
+<p><code>模型</code> 是一个封装函数：先建好 <code>自己</code>，再执行类体，最后返回 <code>自己</code>。返回类型的位置写 <code>模型</code> 就会触发这套封装。</p>
+<h3 id="82-自定义封装函数">8.2 自定义封装函数</h3>
+<p>函数体里出现 <code>函数(...)</code> 的函数就是封装函数：</p>
+<pre><code class="language-燃">函数 文本:日志(文本:标签, 文本:内容) {
+    终端输出(&quot;[&quot; + 标签 + &quot;]开始&quot;)
+    函数(内容)
+    终端输出(&quot;[&quot; + 标签 + &quot;]结束&quot;)
+}
+
+函数 日志:问候(文本:名字) {
+    终端输出(&quot;你好 &quot; + 名字)
+}
+
+问候(&quot;打招呼&quot;, &quot;张三&quot;)
+</code></pre>
+<p>调用 <code>问候</code> 时，先执行 <code>日志</code>，在 <code>函数(内容)</code> 处注入 <code>问候</code> 的函数体。</p>
+<hr />
+<h2 id="9-模块">9. 模块</h2>
+<h3 id="91-模块文件">9.1 模块文件</h3>
+<p>模块是普通的 <code>.燃</code> 文件，里面用 <code>导出 函数</code> 公开函数：</p>
+<pre><code class="language-燃">// 模块/示例.燃
+导出 函数 文本:问候(文本:谁) {
+    返回 &quot;你好，&quot; + 谁
+}
+
+// 没有导出的函数只在模块内部可见
+函数 文本:内部() { 返回 &quot;&quot; }
+</code></pre>
+<p>任何 <code>.燃</code> 文件都可以被 <code>导入</code>，也可以直接运行；模块与脚本的区别只在于怎么使用。</p>
+<h3 id="92-导入">9.2 导入</h3>
+<p>推荐写法（带别名，函数不污染当前命名空间）：</p>
+<pre><code class="language-燃">导入 文本 命名 文本
+终端输出(文本.拼接(&quot;甲&quot;, &quot;乙&quot;))
+</code></pre>
+<p>其他形式：</p>
+<pre><code class="language-燃">导入 文本                       // 同时挂命名空间，并把导出函数平铺到当前作用域
+导入 文本 选择 拼接, 切割        // 只导入指定函数，通过 文本.拼接 访问
+导入 文本 命名 文 选择 拼接      // 选择 + 别名（先「命名」再「选择」）
+导入 模块/文本                  // 用相对路径
+导入 ../模块/文本               // 上一级目录
+导入 &quot;./工具/数学&quot;              // 引号路径
+</code></pre>
+<p>注意：</p>
+<ul>
+<li>写了 <code>选择</code> 之后，函数不会平铺，必须通过命名空间访问。</li>
+<li>不支持以 <code>/</code> 开头的绝对路径导入。</li>
+<li>模块名末尾的 <code>.燃</code> 可以省略。</li>
+<li>旧后缀 <code>.模块</code>、<code>.象</code>、<code>.燃梦</code> 仍可导入，新文件请统一用 <code>.燃</code>。</li>
+</ul>
+<h3 id="93-导出">9.3 导出</h3>
+<pre><code class="language-燃">导出 函数 文本:问候(文本:谁) { ... }   // 定义并导出
+导出 问候, 告别                          // 选中已有函数导出
+</code></pre>
+<p>没有导出的函数、变量对外不可见。</p>
+<h3 id="94-查找顺序">9.4 查找顺序</h3>
+<p>导入时按以下顺序找模块：</p>
+<ol>
+<li>当前脚本目录下的 <code>模块名.燃</code>（或原文件名；旧后缀 <code>.模块</code>、<code>.象</code>、<code>.燃梦</code> 也兼容）</li>
+<li>内置模块目录 <code>模块/</code></li>
+<li>单文件版内嵌的模块源码</li>
+</ol>
+<p>同一个模块在一次运行中只加载一次（按绝对路径缓存）。</p>
+
+<footer>
+  <p>燃语言 · GPL-3.0-or-later · <a href="https://github.com/Afiredream/RanLanguage">GitHub</a> · 本页由 <a href="https://github.com/Afiredream/RanLanguage/blob/main/文档/语法文档 语句与函数.md">语法文档 语句与函数.md</a> 生成</p>
+</footer>
+
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -97,9 +97,6 @@ class 语法分析(转换器):
             "参数": 项目[0],
         }
 
-    def struct_define(自己, 项目):
-        return 自己.struct(项目, "结构定义")
-
     def for_statement(自己, 项目):
         # 对于 (键, 值, 集合) { 语句 }
         return {
@@ -333,7 +330,7 @@ class 语法分析(转换器):
         return 项目[0] if 项目 else ""
 
     def name(自己, 项目):
-        # 无名函数（结构里的入口）没有名称
+        # 无名函数没有名称
         return 项目[0] if 项目 else ""
 
     def 恒真(自己, 项目):

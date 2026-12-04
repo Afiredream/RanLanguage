@@ -41,7 +41,7 @@ code --install-extension ran-language-0.1.0.vsix
 | 状态 | `真` `假` `True` `False` `None` | constant.language |
 | 定义语句 | `变量` `常量` `容量` `类型` | storage.type |
 | 类型名 | `文本` `数字` `列表` `对象` `状态` `任意` | entity.name.type |
-| 结构定义 | `函数` `模型` `导出` | storage.type.function |
+| 函数定义 | `函数` `模型` `导出` | storage.type.function |
 | 函数名 | `导出 文本:索引(` 中的 `索引` | entity.name.function |
 | 控制语句 | `如果` `或者` `否则` `循环` `执行` | keyword.control |
 | 导入导出 | `导入` `导出` `命名` `选择` | keyword.control.import |
