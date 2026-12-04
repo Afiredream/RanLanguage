@@ -1,8 +1,28 @@
 
 # 终端
 
+def _含对象(值) -> bool:
+    """值里是否含有对象（字典），用于决定要不要格式化输出。"""
+    if isinstance(值, dict):
+        return True
+    if isinstance(值, (list, tuple)):
+        return any(_含对象(项) for 项 in 值)
+    return False
+
+
+def _显示值(值) -> str:
+    """对象按缩进两格的 JSON 形式显示，其余保持原样。"""
+    if _含对象(值):
+        import json
+        try:
+            return json.dumps(值, ensure_ascii=False, indent=2, default=str)
+        except (TypeError, ValueError):
+            return str(值)
+    return str(值)
+
+
 def 终端输出(*参数) -> None:
-    print(*参数)
+    print(' '.join(_显示值(项) for 项 in 参数))
 
 def 终端输入(文本: str) -> str:
     return input()
@@ -791,6 +811,210 @@ def 生成YAML文本(对象, 缩进大小) -> str:
     return 写值(对象, 0).lstrip('\n')
 
 
+# TOML 底层（读取用标准库 tomllib，写出用自实现，不依赖第三方库）
+
+def 解析TOML文本(文本):
+    """把 TOML 文本解析为对象；失败返回空字典。"""
+    import tomllib
+    try:
+        return tomllib.loads(str(文本))
+    except Exception as 错误:
+        print(f"解析 TOML 失败：{错误}")
+        return {}
+
+
+def _TOML键(键):
+    """能直接写出的键原样输出，其余用引号包起来。"""
+    文本 = str(键)
+    安全 = set('abcdefghijklmnopqrstuvwxyz'
+               'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-')
+    if 文本 and all(字符 in 安全 for 字符 in 文本):
+        return 文本
+    return _TOML文本(文本)
+
+
+def _TOML文本(文本):
+    结果 = ['"']
+    for 字符 in str(文本):
+        if 字符 == '"':
+            结果.append('\\"')
+        elif 字符 == '\\':
+            结果.append('\\\\')
+        elif 字符 == '\n':
+            结果.append('\\n')
+        elif 字符 == '\t':
+            结果.append('\\t')
+        elif 字符 == '\r':
+            结果.append('\\r')
+        else:
+            结果.append(字符)
+    结果.append('"')
+    return ''.join(结果)
+
+
+def _TOML标量(值):
+    if 值 is True:
+        return 'true'
+    if 值 is False:
+        return 'false'
+    if isinstance(值, (int, float)) and not isinstance(值, bool):
+        return repr(值) if isinstance(值, float) else str(值)
+    if isinstance(值, (list, tuple)):
+        return '[' + ', '.join(_TOML标量(项) for 项 in 值) + ']'
+    return _TOML文本(值)
+
+
+def _写TOML表(表, 路径, 行):
+    子表 = []
+    子表数组 = []
+    for 键, 值 in 表.items():
+        if isinstance(值, dict):
+            子表.append((键, 值))
+        elif isinstance(值, (list, tuple)) and 值 \
+                and all(isinstance(项, dict) for 项 in 值):
+            子表数组.append((键, 值))
+        else:
+            行.append(f'{_TOML键(键)} = {_TOML标量(值)}')
+    for 键, 子 in 子表:
+        新路径 = 路径 + [键]
+        if 行 and 行[-1] != '':
+            行.append('')
+        行.append('[' + '.'.join(_TOML键(段) for 段 in 新路径) + ']')
+        _写TOML表(子, 新路径, 行)
+    for 键, 列表 in 子表数组:
+        新路径 = 路径 + [键]
+        for 子 in 列表:
+            if 行 and 行[-1] != '':
+                行.append('')
+            行.append('[[' + '.'.join(_TOML键(段) for 段 in 新路径) + ']]')
+            _写TOML表(子, 新路径, 行)
+
+
+def 生成TOML文本(对象) -> str:
+    """把对象写成 TOML 文本。"""
+    行 = []
+    _写TOML表(对象 or {}, [], 行)
+    return '\n'.join(行)
+
+
+# VDF 底层（Valve Data Format，Steam 配置格式，自实现）
+
+_VDF转义表 = {'n': '\n', 't': '\t', 'r': '\r', '"': '"', '\\': '\\'}
+
+
+def _VDF词元(文本):
+    """把 VDF 文本切成 (种类, 值)，种类为 文本 / { / }。"""
+    词元 = []
+    i = 0
+    n = len(文本)
+    while i < n:
+        字符 = 文本[i]
+        if 字符 in ' \t\r\n\ufeff':
+            i += 1
+            continue
+        if 文本.startswith('//', i):
+            j = 文本.find('\n', i)
+            i = n if j < 0 else j + 1
+            continue
+        if 文本.startswith('/*', i):
+            j = 文本.find('*/', i + 2)
+            i = n if j < 0 else j + 2
+            continue
+        if 字符 == '{':
+            词元.append(('{', '{'))
+            i += 1
+            continue
+        if 字符 == '}':
+            词元.append(('}', '}'))
+            i += 1
+            continue
+        if 字符 == '"':
+            片段 = []
+            i += 1
+            while i < n:
+                当前 = 文本[i]
+                if 当前 == '\\' and i + 1 < n:
+                    片段.append(_VDF转义表.get(文本[i + 1], 文本[i + 1]))
+                    i += 2
+                    continue
+                if 当前 == '"':
+                    i += 1
+                    break
+                片段.append(当前)
+                i += 1
+            词元.append(('文本', ''.join(片段)))
+            continue
+        # 裸词（没有引号的值）
+        j = i
+        while j < n and 文本[j] not in ' \t\r\n{}"':
+            j += 1
+        词元.append(('文本', 文本[i:j]))
+        i = j
+    return 词元
+
+
+def _解析VDF词元(词元, 位置):
+    结果 = {}
+    while 位置 < len(词元):
+        种类, 值 = 词元[位置]
+        if 种类 == '}':
+            return 结果, 位置 + 1
+        if 种类 != '文本':
+            位置 += 1
+            continue
+        键 = 值
+        位置 += 1
+        if 位置 >= len(词元):
+            结果[键] = ''
+            break
+        下一类, 下一值 = 词元[位置]
+        if 下一类 == '{':
+            子, 位置 = _解析VDF词元(词元, 位置 + 1)
+            结果[键] = 子
+        else:
+            结果[键] = 下一值 if 下一类 == '文本' else ''
+            位置 += 1
+    return 结果, 位置
+
+
+def 解析VDF文本(文本):
+    """把 VDF 文本解析为对象；失败返回空字典。"""
+    try:
+        return _解析VDF词元(_VDF词元(str(文本)), 0)[0]
+    except Exception as 错误:
+        print(f"解析 VDF 失败：{错误}")
+        return {}
+
+
+def 生成VDF文本(对象) -> str:
+    """把对象写成 VDF 文本，使用制表符缩进。"""
+    def 转义(值):
+        文本 = str(值)
+        for 原, 新 in (('\\', '\\\\'), ('"', '\\"'),
+                       ('\n', '\\n'), ('\t', '\\t'), ('\r', '\\r')):
+            文本 = 文本.replace(原, 新)
+        return 文本
+
+    def 写(表, 层级):
+        填充 = '\t' * 层级
+        行 = []
+        for 键, 值 in 表.items():
+            if isinstance(值, dict):
+                行.append(f'{填充}"{转义(键)}"')
+                行.append(f'{填充}{{')
+                行.extend(写(值, 层级 + 1))
+                行.append(f'{填充}}}')
+            elif isinstance(值, (list, tuple)):
+                # 列表按重复键写出，保持 Steam 兼容
+                for 项 in 值:
+                    行.append(f'{填充}"{转义(键)}"\t\t"{转义(项)}"')
+            else:
+                行.append(f'{填充}"{转义(键)}"\t\t"{转义(值)}"')
+        return 行
+
+    return '\n'.join(写(对象 or {}, 0))
+
+
 # HTML 底层（基于标准库 html.parser，不依赖第三方库）
 #
 # 解析结果里每个元素写成：
@@ -934,6 +1158,18 @@ def 取得操作系统名称() -> str:
     """当前操作系统的名称：Linux / Windows / Darwin。"""
     import platform
     return platform.system()
+
+
+def 取程序参数() -> list:
+    """获取脚本运行时的全部参数（不含解释器选项与脚本路径）。"""
+    from 代码解释 import 程序参数列表
+    return list(程序参数列表)
+
+
+def 取环境变量() -> dict:
+    """获取当前进程的环境变量对象。"""
+    import os
+    return dict(os.environ)
 
 
 # 文件系统判断（用 Python 自带的 os 模块，模块里直接调用）

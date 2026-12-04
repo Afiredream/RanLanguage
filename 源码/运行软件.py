@@ -13,7 +13,7 @@ from argparse import ArgumentParser
                      help='直接执行一段代码后退出')
 参数解析.add_argument('--帮助', '--help-text', dest='帮助', action='store_true',
                      help='显示详细说明')
-参数对象 = 参数解析.parse_args()
+参数对象, 程序参数 = 参数解析.parse_known_args()
 
 if 参数对象.帮助:
     参数解析.print_help()
@@ -25,6 +25,15 @@ if 参数对象.帮助:
   ./运行 --调试 文件              输出词元与语法树
 ''')
     raise SystemExit(0)
+
+
+# 直接执行代码时没有脚本文件，第一个位置参数也算程序参数
+if 参数对象.代码 is not None and 参数对象.文件 is not None:
+    程序参数 = [参数对象.文件] + 程序参数
+
+# 脚本参数（解释器选项与脚本路径之后的部分）交给解释器
+from 代码解释 import 设置程序参数
+设置程序参数(程序参数)
 
 
 # ── 直接执行一段代码 ──────────────────────────────────────
@@ -67,4 +76,9 @@ if 参数对象.调试:
 if 参数对象.调试:
     覆写对象文件(f"{参数对象.文件}.json", 语法对象)
 
-语言代码解释(语法对象, 文件目录=路径工具.dirname(路径工具.abspath(参数对象.文件)))
+from 代码解释 import 程序退出
+
+try:
+    语言代码解释(语法对象, 文件目录=路径工具.dirname(路径工具.abspath(参数对象.文件)))
+except 程序退出:
+    raise SystemExit(0)

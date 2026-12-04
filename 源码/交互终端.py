@@ -14,7 +14,7 @@ import sys
 
 from 词法分析 import 语言词法分析, 词法错误
 from 语法分析 import 语言语法分析
-from 代码解释 import 语言代码解释, 解释工具
+from 代码解释 import 语言代码解释, 解释工具, 程序退出
 from 文件管理 import 读取文本文件
 
 
@@ -136,6 +136,8 @@ def 执行代码(代码, 文件目录=None):
 
     try:
         语言代码解释(语法对象, 文件目录=文件目录)
+    except 程序退出:
+        raise SystemExit(0)
     except 词法错误 as 错误:
         报错(str(错误))
         return False

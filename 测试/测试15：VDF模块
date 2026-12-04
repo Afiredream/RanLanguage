@@ -1,0 +1,16 @@
+导入 VDF 命名 VDF
+
+// 解析 Steam 的 appmanifest 风格文本
+变量 文本:原文 = "\"AppState\"\n{\n\t\"appid\"\t\t\"620\"\n\t\"name\"\t\t\"Portal 2\"\n\t\"UserConfig\"\n\t{\n\t\t\"language\"\t\t\"schinese\"\n\t}\n}\n"
+变量 对象:配置 = VDF.解析(原文)
+终端输出(配置["AppState"]["appid"])
+终端输出(配置["AppState"]["name"])
+终端输出(配置["AppState"]["UserConfig"]["language"])
+终端输出(VDF.生成(配置))
+终端输出(VDF.解析(""))
+
+// 覆写与读取
+变量 文本:路径 = "/tmp/燃VDF模块测试.vdf"
+终端输出(VDF.覆写(路径, 配置))
+终端输出(VDF.读取(路径)["AppState"]["appid"])
+终端输出(VDF.读取("/tmp/燃VDF模块不存在.vdf"))
