@@ -24,6 +24,9 @@ def 转真假(值):
         if 值 in ("假", "False", ""):
             return False
         return True
+    # 「无」表示没有值，按假处理：if 无 / 假 or 无 都不应进入分支
+    if 值 is None or 值.__class__.__name__ == '无值':
+        return False
     return bool(值)
 
 

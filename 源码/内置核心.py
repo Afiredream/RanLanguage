@@ -243,7 +243,6 @@ def 路径大小(路径) -> int:
 # 函数
 
 import builtins
-import types
 
 # 允许语言代码直接调用的 Python 内置对象。
 # 只开放常用的纯计算函数，像 open、eval、exec、exit 这类不在此列。
@@ -267,11 +266,14 @@ import types
 })
 
 
+_内置函数表 = {}
+
+
 def 取得内置对象(函数名称: str):
-    """按名字取出可调用的对象：先找本文件，再找 Python 内置。"""
-    函数对象 = globals().get(函数名称)
-    if isinstance(函数对象, types.FunctionType) \
-            and 函数对象.__module__ == __name__:
+    """按名字取出可调用的对象：先找内置函数表，再找 Python 内置。"""
+    # 内置函数表由「内置函数.py」汇总各子模块后登记在这里
+    函数对象 = _内置函数表.get(函数名称)
+    if callable(函数对象):
         return 函数对象
 
     if 函数名称 in 开放的Python内置 or 函数名称 in 开放的Python类型:
@@ -286,6 +288,11 @@ def 取得内置对象(函数名称: str):
         except ImportError:
             return None
     return None
+
+
+def 登记内置函数(函数表) -> None:
+    """登记语言可直接调用的内置函数：名字 → 函数对象。"""
+    _内置函数表.update(函数表)
 
 
 def 取得标准库(名称):

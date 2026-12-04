@@ -130,7 +130,9 @@ class 函数执行:
     def 取名称值(自己, 名称):
         if 名称 == "无":
             return 无
-        if 名称 in 自己.变量列表 or 自己.逐层查找(名称) is not None:
+        # 变量的值本身可能是「无」，此时逐层查找返回的也是「无」，
+        # 不能拿「取到 None」来判断变量是否存在，直接按键查。
+        if 自己.有变量(名称):
             return 自己.查找变量(名称)
         内置对象 = 取得内置对象(名称)
         if 内置对象 is not None:
@@ -139,6 +141,15 @@ class 函数执行:
         if isinstance(定义, dict) and 定义.get("语句") == "函数结构":
             return 函数引用(定义)
         return 自己.查找变量(名称)
+
+    def 有变量(自己, 名称):
+        """在自身与外层作用域里找变量名（值可能为「无」，所以只看键）。"""
+        作用域 = 自己
+        while 作用域 is not None:
+            if 名称 in 作用域.变量列表:
+                return True
+            作用域 = 作用域.父作用域
+        return False
 
     def 展开插值(自己, 文本):
         文本 = "" if 文本 is None else str(文本)

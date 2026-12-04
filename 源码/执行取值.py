@@ -1,5 +1,5 @@
 """取值执行 —— 名称查找、字符串插值与参数单元求值"""
-from 值类型 import 参数队列, 全局常量
+from 值类型 import 参数队列, 全局常量, 转真假, 无
 from 值运算 import 算术
 
 
@@ -17,6 +17,8 @@ class 取值执行:
                     return False
                 if 名称 == "None":
                     return None
+                if 名称 == "无":
+                    return 无
                 # Python 类型名与内置函数可直接作为值，如 optionxform = str
                 return 自己.取名称值(名称)
             return 参数单元
@@ -44,6 +46,8 @@ class 取值执行:
                     return False
                 if 名称 == "None":
                     return None
+                if 名称 == "无":
+                    return 无
                 # Python 类型名与内置函数可直接作为值，如 optionxform = str
                 return 自己.取名称值(名称)
             case "列表":
@@ -123,9 +127,9 @@ class 取值执行:
                 左 = 自己.解析参数单元(参数单元.get("左"))
                 # and / && 短路：左边为假就不再算右边
                 if 运算 in ("and", "&&"):
-                    return 自己.解析参数单元(参数单元.get("右")) if 左 else 左
+                    return 自己.解析参数单元(参数单元.get("右")) if 转真假(左) else 左
                 # or / || 短路：左边为真就不再算右边
-                return 左 if 左 else 自己.解析参数单元(参数单元.get("右"))
+                return 左 if 转真假(左) else 自己.解析参数单元(参数单元.get("右"))
             case "成员运算":
                 左 = 自己.解析参数单元(参数单元.get("左"))
                 右 = 自己.解析参数单元(参数单元.get("右"))
