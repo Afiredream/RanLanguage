@@ -2,7 +2,7 @@
 """生成燃语言的文档页面（HTML）。
 
 用法：python3 生成文档.py
-输出：文档/index.html
+输出：docs/index.html
 """
 
 import json
@@ -10,7 +10,7 @@ import os
 
 脚本目录 = os.path.dirname(os.path.abspath(__file__))
 项目目录 = os.path.dirname(脚本目录)
-输出目录 = os.path.join(项目目录, '文档')
+输出目录 = os.path.join(项目目录, 'docs')
 数据文件 = os.path.join(脚本目录, '文档数据.json')
 
 
@@ -273,9 +273,9 @@ def 生成():
     <span class="f">终端输出</span>(<span class="s">"你好，"</span> + 名字)
 }</pre>
 
-<p>保存为 <code>.象</code> 或 <code>.模块</code> 文件后运行：</p>
+<p>保存为 <code>.燃</code> 文件后运行：</p>
 
-<pre>./运行 我的程序.象      <span class="c"># 运行文件</span>
+<pre>./运行 我的程序.燃      <span class="c"># 运行文件</span>
 ./运行                  <span class="c"># 不带参数进入交互终端</span>
 ./运行 -e '终端输出("你好")'  <span class="c"># 直接执行一段代码</span></pre>
 
@@ -386,7 +386,7 @@ def 生成():
 
 <h2 id="module">模块</h2>
 
-<p>模块文件的后缀名是 <code>.模块</code>。导入时用「模块名.函数」访问，也可以起别名。</p>
+<p>源文件后缀是 <code>.燃</code>。模块也是普通的 <code>.燃</code> 文件，与脚本没有本质区别。导入时用「模块名.函数」访问，也可以起别名。</p>
 
 <pre><span class="k">导入</span> ./模块/文本 命名 文本     <span class="c"># 起别名，用 文本.函数(...)</span>
 <span class="k">导入</span> 模块/数组                <span class="c"># 不起别名，用 数组.函数(...)</span>

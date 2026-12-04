@@ -27,12 +27,10 @@
           "ran"
         ],
         "extensions": [
+          ".燃",
           ".模块",
           ".象",
           ".燃梦"
-        ],
-        "filenames": [
-          "测试文件"
         ],
         "configuration": "./language-configuration/language-configuration.json"
       }

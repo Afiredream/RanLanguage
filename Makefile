@@ -8,7 +8,7 @@ PYTHON ?= python3
 SRC := 源码
 BUILD := 燃.py
 INSTALL := $(HOME)/bin/燃
-SOURCE_FILES := $(wildcard $(SRC)/*.py) $(wildcard 模块/*.模块) 打包单文件.py
+SOURCE_FILES := $(wildcard $(SRC)/*.py) $(wildcard 模块/*.燃) 打包单文件.py
 
 .PHONY: all install clean uninstall
 

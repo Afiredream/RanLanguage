@@ -33,13 +33,13 @@ def 读取源码(名字):
 模块源码 = {名字: 读取源码(名字) for 名字 in 模块名列表}
 入口源码 = 读取源码('运行软件')
 
-# 内置模块（.模块）也一并内嵌，这样单文件放在任意目录都能导入
+# 内置模块（.燃）也一并内嵌，这样单文件放在任意目录都能导入
 内置模块源码 = {}
 if os.path.isdir(模块目录):
     for 文件名 in sorted(os.listdir(模块目录)):
-        if 文件名.endswith('.模块'):
+        if 文件名.endswith('.燃'):
             with open(os.path.join(模块目录, 文件名), encoding='utf-8') as 文件:
-                内置模块源码[文件名[:-len('.模块')]] = 文件.read()
+                内置模块源码[文件名[:-len('.燃')]] = 文件.read()
 
 前置代码 = '''import importlib.util
 import sys
