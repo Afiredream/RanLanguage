@@ -58,6 +58,21 @@
 <pre><code>:帮助  :退出  :清空  :变量  :函数  :运行 路径  :调试
 </code></pre>
 <p>定义会跨行保留，多行定义会自动等待 <code>}</code>。</p>
+<h3 id="133-程序家目录-ran_home">13.3 程序家目录 RAN_HOME</h3>
+<p><code>RAN_HOME</code> 表示程序的家目录。导入模块时会自动把 <code>$RAN_HOME/模块</code> 当作额外的模块索引目录：</p>
+<pre><code class="language-bash">RAN_HOME=/opt/燃模块 燃 脚本.燃
+</code></pre>
+<p>只要把 <code>模块名.燃</code> 放进 <code>/opt/燃模块/模块/</code>，脚本里就能直接 <code>导入 模块名</code>。</p>
+<p>查找顺序：</p>
+<ol>
+<li>当前脚本所在目录</li>
+<li><code>$RAN_HOME/模块</code></li>
+<li>内置模块目录</li>
+<li>单文件版内嵌模块</li>
+</ol>
+<p>未设置 <code>RAN_HOME</code> 时，源码运行取项目根目录，单文件运行取可执行文件所在目录。程序启动后会把最终值写回环境变量，脚本里可以直接读取：</p>
+<pre><code class="language-燃">终端输出(环境变量.RAN_HOME)
+</code></pre>
 <hr />
 <h2 id="14-综合示例">14. 综合示例</h2>
 <pre><code class="language-燃">导入 路径 命名 路径

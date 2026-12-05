@@ -21,6 +21,55 @@ from 解释执行 import 代码解释, 程序退出
 旧源码后缀 = ('.模块', '.象', '.燃梦')
 
 
+def 程序家目录():
+    """程序的家目录。
+
+    优先使用环境变量 RAN_HOME；没有设置时，源码运行取项目根目录，
+    单文件运行取可执行文件所在目录。
+    """
+    import os
+    import sys
+    from os import path as 路径工具
+
+    设置值 = os.environ.get('RAN_HOME', '').strip()
+    if 设置值:
+        return 路径工具.abspath(路径工具.expanduser(设置值))
+
+    源文件 = globals().get('__file__', '')
+    if 源文件 and not str(源文件).startswith('<'):
+        try:
+            根目录 = 路径工具.dirname(路径工具.dirname(
+                路径工具.abspath(源文件)))
+            if 路径工具.isdir(路径工具.join(根目录, '模块')):
+                return 根目录
+        except (NameError, OSError):
+            pass
+
+    可执行文件 = sys.argv[0] if sys.argv else ''
+    if 可执行文件:
+        return 路径工具.dirname(
+            路径工具.realpath(路径工具.abspath(可执行文件)))
+    return os.getcwd()
+
+
+def 初始化程序家目录():
+    """把最终确定的家目录写回环境变量，供脚本与子进程读取。"""
+    import os
+    家目录 = 程序家目录()
+    os.environ['RAN_HOME'] = 家目录
+    return 家目录
+
+
+程序家目录值 = 初始化程序家目录()
+
+
+def 模块索引目录():
+    """$RAN_HOME/模块：存在时作为额外的模块索引目录。"""
+    from os import path as 路径工具
+    候选 = 路径工具.join(程序家目录值, '模块')
+    return 候选 if 路径工具.isdir(候选) else ''
+
+
 def _内置模块目录():
     """源码运行时，内置模块放在上一层目录的「模块」文件夹里。"""
     from os import path as 路径工具
@@ -82,13 +131,22 @@ def 模块名取名字(模块名):
 def 载入模块(模块名, 当前目录):
     """加载一个模块，返回它导出的函数表；失败返回 None。
 
-    先按脚本目录查找 .燃 文件；找不到时查内置模块目录，最后查内嵌模块。
+    查找顺序：脚本目录 → $RAN_HOME/模块 → 内置模块目录 → 内嵌模块。
     """
     from os import path as 路径工具
 
-    文件路径 = 查找模块文件(模块名, 当前目录)
-    if 文件路径 is None and 内置模块目录:
-        文件路径 = 查找模块文件(模块名, 内置模块目录)
+    文件路径 = None
+    已查目录 = set()
+    for 目录 in (当前目录, 模块索引目录(), 内置模块目录):
+        if not 目录:
+            continue
+        标记 = 路径工具.normcase(路径工具.abspath(目录))
+        if 标记 in 已查目录:
+            continue
+        已查目录.add(标记)
+        文件路径 = 查找模块文件(模块名, 目录)
+        if 文件路径 is not None:
+            break
     内嵌源码 = None
     名字 = 模块名取名字(模块名)
     if 文件路径 is None:
