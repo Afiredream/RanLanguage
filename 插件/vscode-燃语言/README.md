@@ -44,8 +44,8 @@ code --install-extension ran-language-0.1.1.vsix
 | 空值 / 删除 | `无` `None` | constant.language.null |
 | 定义语句 | `变量` `常量` `容量` `类型` | storage.type |
 | 类型名 | `文本` `数字` `列表` `对象` `状态` `数组` `任意` | entity.name.type |
-| 函数定义 | `函数` `模型` `导出 函数` | storage.type.function |
-| 函数名 | `导出 函数 文本:索引(` 中的 `索引` | entity.name.function |
+| 函数定义 | `函数` `模型` `导出` | storage.type.function |
+| 函数名 | `导出 文本:索引(` 中的 `索引` | entity.name.function |
 | 控制语句 | `如果` `或者` `否则` `循环` `对于` | keyword.control |
 | 流程语句 | `返回` `退出` `继续` `跳出` | keyword.control.flow |
 | 导入导出 | `导入` `导出` `命名` `选择` | keyword.control.import |

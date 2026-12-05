@@ -168,24 +168,30 @@
       "name": "constant.numeric.ran"
     },
     "函数定义": {
-      "begin": "^\\s*(?:(导出)\\s+)?(函数|模型)\\s+(?:([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(:)\\s*)?([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\()",
+      "begin": "^\\s*(?:(函数|模型)\\s+(?:([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(:)\\s*)?|(导出)\\s+(?:([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(:)\\s*)?)([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\()",
       "beginCaptures": {
         "1": {
-          "name": "keyword.control.import.ran"
-        },
-        "2": {
           "name": "storage.type.function.ran"
         },
-        "3": {
+        "2": {
           "name": "entity.name.type.ran"
         },
-        "4": {
+        "3": {
           "name": "punctuation.separator.key-value.ran"
         },
+        "4": {
+          "name": "storage.type.function.ran"
+        },
         "5": {
-          "name": "entity.name.function.ran"
+          "name": "entity.name.type.ran"
         },
         "6": {
+          "name": "punctuation.separator.key-value.ran"
+        },
+        "7": {
+          "name": "entity.name.function.ran"
+        },
+        "8": {
           "name": "punctuation.section.parens.begin.ran"
         }
       },
@@ -292,7 +298,7 @@
       "name": "keyword.control.flow.ran"
     },
     "导出选择": {
-      "begin": "^\\s*(导出)\\s+(?!函数(?:\\s|$))",
+      "begin": "^\\s*(导出)\\s+",
       "beginCaptures": {
         "1": {
           "name": "keyword.control.import.ran"

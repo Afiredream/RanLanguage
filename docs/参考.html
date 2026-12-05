@@ -798,7 +798,9 @@ int float bool str list tuple dict set
 <p>说明：模块名与函数名都叫 <code>链接</code>，推荐直接 <code>导入 链接</code>，调用 <code>链接(...)</code>。如果写成 <code>导入 链接 命名 链接</code>，则必须通过 <code>链接.链接(...)</code> 调用。</p>
 <p>链接对象字段：<code>协议</code>、<code>账号</code>、<code>密码</code>、<code>域名</code>、<code>主机</code>、<code>端口</code>、<code>路径</code>、<code>参数</code>、<code>锚点</code>、<code>链接()</code>。</p>
 <p><code>参数</code> 是对象，可直接读写，也可调用 <code>参数.删除(名)</code>、<code>参数.查询()</code>。</p>
-<h3 id="1211-配置ini">12.11 配置（INI）</h3>
+<h3 id="1211-配置无头-ini">12.11 配置（无头 INI）</h3>
+<p>配置模块只认<strong>无头 INI</strong>：文件里没有 <code>[节]</code>，全部是 <code>键 = 值</code> 行，
+解析结果就是一个平铺的对象；重复的键会收集成数组。</p>
 <table>
 <thead>
 <tr>
@@ -816,19 +818,29 @@ int float bool str list tuple dict set
 <td>文本转换</td>
 </tr>
 <tr>
-<td><code>取段</code> / <code>取</code> / <code>取数字</code> / <code>取真假</code></td>
+<td><code>取(对象, 键, 缺省)</code> / <code>取数字</code> / <code>取真假</code></td>
 <td>读取</td>
 </tr>
 <tr>
-<td><code>设</code> / <code>删键</code> / <code>删段</code></td>
-<td>修改</td>
+<td><code>全部(对象, 键)</code></td>
+<td>重复键的全部值</td>
 </tr>
 <tr>
-<td><code>有段</code> / <code>有键</code> / <code>段列表</code> / <code>键列表</code></td>
+<td><code>设</code> / <code>删键</code></td>
+<td>修改（重复键保留原数组，传数组即改写数组）</td>
+</tr>
+<tr>
+<td><code>有键</code> / <code>键列表</code></td>
 <td>信息</td>
 </tr>
 </tbody>
 </table>
+<pre><code class="language-燃">导入 配置 命名 配置
+变量 对象:配置 = 配置.解析(&quot;主机 = 127.0.0.1\n主机 = 127.0.0.2\n端口 = 8080\n&quot;)
+终端输出(配置.全部(配置, &quot;主机&quot;))   // [&quot;127.0.0.1&quot;, &quot;127.0.0.2&quot;]
+终端输出(配置.取(配置, &quot;主机&quot;, &quot;&quot;))  // 127.0.0.1（取第一个）
+</code></pre>
+<p>带 <code>[节]</code> 的写法请用 <code>INI</code> 模块。</p>
 <h3 id="1212-json-ini-yaml-toml-vdf">12.12 JSON / INI / YAML / TOML / VDF</h3>
 <p>这五个模块使用同一套 API：</p>
 <table>
