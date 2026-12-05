@@ -20,7 +20,7 @@ from 值运算 import 比较, 算术
 
 from 值类型 import (      # noqa: F401  再导出，供 from 解释执行 import 无 / 函数引用
     转真假, 元素类型一致, 类型相符, 类型说明, 值类型名,
-    程序退出, 循环继续, 循环跳出, 无值, 无, 函数引用, 模块引用, 参数队列,
+    程序退出, 无值, 无, 函数引用, 模块引用, 参数队列, 全局常量,
 )
 from 执行调用 import 调用执行
 from 执行语句 import 语句执行
@@ -121,17 +121,80 @@ class 代码解释(调用执行, 语句执行, 定义执行, 函数执行, 取�
             case _:
                 print("未知语句类型", 语句类型)
 
+    def _变量名(自己, 参数单元):
+        """取出首参数指向的变量名；字面量和表达式不回写。"""
+        if isinstance(参数单元, str):
+            return 参数单元 if 自己.有变量(参数单元) else None
+        if isinstance(参数单元, dict):
+            if 参数单元.get("类型") == "名称":
+                名称 = 参数单元.get("名称")
+                return 名称 if isinstance(名称, str) and 自己.有变量(名称) else None
+        return None
+
+    def _回写文本变量(自己, 名称, 函数名, 结果):
+        if 名称 is None or 名称 in 全局常量:
+            return
+        if str(函数名).endswith(".从前截取"):
+            if not isinstance(结果, str):
+                return
+            作用域 = 自己
+            原值 = ""
+            while 作用域 is not None:
+                if 名称 in 作用域.变量列表:
+                    原值 = str(作用域.变量列表[名称])
+                    break
+                作用域 = 作用域.父作用域
+            新值 = 原值[len(结果):] if len(结果) <= len(原值) else ""
+        elif str(函数名).endswith(".从前删除"):
+            新值 = 结果
+        elif str(函数名).endswith(".从后截取"):
+            if not isinstance(结果, str):
+                return
+            作用域 = 自己
+            原值 = ""
+            while 作用域 is not None:
+                if 名称 in 作用域.变量列表:
+                    原值 = str(作用域.变量列表[名称])
+                    break
+                作用域 = 作用域.父作用域
+            新值 = 原值[:-len(结果)] if len(结果) > 0 and len(结果) <= len(原值) else ("" if len(结果) >= len(原值) else 原值)
+        else:
+            return
+        作用域 = 自己
+        while 作用域 is not None:
+            if 名称 in 作用域.变量列表:
+                作用域.变量列表[名称] = 新值
+                return
+            作用域 = 作用域.父作用域
+
     def 解释调用结构(自己, 语法单元):
-        # 管道调用：把左边的值作为第一个参数，右边调用照常求值
         管道值 = 语法单元.get("管道")
         if 管道值 is not None:
             调用单元 = 语法单元.get("结构") or {}
-            参数列表 = [自己.解析参数单元(管道值)]
-            参数列表 += 自己.解释参数列表(调用单元.get("参数") or [])
-            return 自己.执行调用(调用单元.get("名称"), 参数列表)
+            函数结构 = 调用单元.get("名称")
+            参数节点 = 调用单元.get("参数") or []
+        else:
+            函数结构 = 语法单元.get("名称")
+            参数节点 = 语法单元.get("参数") or []
 
-        return 自己.执行调用(语法单元.get("名称"),
-                             自己.解释参数列表(语法单元.get("参数")))
+        if isinstance(函数结构, dict) and 函数结构.get("类型") == "成员":
+            对象名 = 函数结构.get("对象")
+            成员名 = 函数结构.get("成员")
+            调用名 = f"{对象名}.{成员名}" if 对象名 and 成员名 else ""
+        else:
+            调用名 = str(函数结构 or "")
+
+        if 管道值 is not None:
+            参数列表 = [自己.解析参数单元(管道值)]
+            参数列表 += 自己.解释参数列表(参数节点)
+            变量参数 = 自己._变量名(管道值)
+        else:
+            参数列表 = 自己.解释参数列表(参数节点)
+            变量参数 = 自己._变量名(参数节点[0]) if 参数节点 else None
+
+        结果 = 自己.执行调用(调用名, 参数列表)
+        自己._回写文本变量(变量参数, 调用名, 结果)
+        return 结果
 
     def 解释调用语句(自己, 语法单元):
         """调用出现在语句位置：如果它有返回值，提示结果被丢弃。"""
