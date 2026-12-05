@@ -91,33 +91,36 @@ class 语句执行:
         自己.变量列表[名称] = 算术("+", 当前, 值)
 
     def 解释成员下标赋值(自己, 语法单元):
+        """自己.字段[键] = 值：先取「自己」，再按字段找容器，最后按键写值。"""
         名称 = 语法单元.get("名称")
         键 = 自己.解析参数单元(语法单元.get("键"))
         路径 = 语法单元.get("成员路径") or []
         值 = 自己.解析参数单元(语法单元.get("量值"))
-        容器 = 自己.查找变量(名称)
-        if isinstance(容器, dict) and isinstance(键, int) \
+        对象 = 自己.查找变量(名称)
+        if isinstance(对象, dict) and isinstance(键, int) \
                 and not isinstance(键, bool):
             键 = str(键)
-        对象 = 容器[键]
+
+        # 逐层沿成员路径往下找容器（自己.参数 → 参数对象）
         for 成员 in 路径[:-1]:
             if isinstance(对象, dict):
-                对象 = 对象.get(成员)
+                子对象 = 对象.get(成员)
+                if not isinstance(子对象, dict):
+                    子对象 = {}
+                    对象[成员] = 子对象
+                对象 = 子对象
             else:
                 对象 = getattr(对象, 成员, None)
-        末成员 = str(路径[-1])
-        if isinstance(对象, dict):
+                break
+        末成员 = str(路径[-1]) if 路径 else ""
+        if isinstance(对象, dict) and 末成员:
             if 值 is 无:
                 对象.pop(末成员, None)
             else:
                 对象[末成员] = 值
             return 值
-        try:
-            setattr(对象, 末成员, 值)
-            return 值
-        except Exception as 错误:
-            print(f"成员赋值失败：{错误}")
-            return None
+        print(f"成员赋值失败：找不到「{名称}.{末成员}[{键}]」")
+        return None
 
     def 解释成员赋值(自己, 语法单元):
         路径 = 语法单元.get("路径") or [

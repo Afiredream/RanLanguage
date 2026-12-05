@@ -17,7 +17,7 @@ class 取值执行:
                     return False
                 if 名称 == "None":
                     return None
-                if 名称 == "无":
+                if 名称 in ("无", "空"):
                     return 无
                 # Python 类型名与内置函数可直接作为值，如 optionxform = str
                 return 自己.取名称值(名称)
@@ -46,7 +46,7 @@ class 取值执行:
                     return False
                 if 名称 == "None":
                     return None
-                if 名称 == "无":
+                if 名称 in ("无", "空"):
                     return 无
                 # Python 类型名与内置函数可直接作为值，如 optionxform = str
                 return 自己.取名称值(名称)
