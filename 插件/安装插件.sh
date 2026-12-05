@@ -18,7 +18,7 @@ set -u
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PLUGIN_DIR="$SCRIPT_DIR/vscode-燃语言"
 PLUGIN_NAME="ran-language"
-PLUGIN_VERSION="0.1.0"
+PLUGIN_VERSION="0.1.1"
 INSTALL_DIR_NAME="${PLUGIN_NAME}-${PLUGIN_VERSION}"
 
 if [ -t 1 ]; then

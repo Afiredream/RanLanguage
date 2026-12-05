@@ -13,31 +13,70 @@
       "include": "#数字"
     },
     {
-      "include": "#定义语句"
-    },
-    {
       "include": "#函数定义"
     },
     {
-      "include": "#控制语句"
+      "include": "#函数注入"
+    },
+    {
+      "include": "#导入语句"
+    },
+    {
+      "include": "#定义语句"
+    },
+    {
+      "include": "#模块名"
+    },
+    {
+      "include": "#条件语句"
+    },
+    {
+      "include": "#循环语句"
+    },
+    {
+      "include": "#流程语句"
+    },
+    {
+      "include": "#导出选择"
     },
     {
       "include": "#导入导出"
     },
     {
-      "include": "#返回语句"
+      "include": "#导入修饰"
+    },
+    {
+      "include": "#特殊值"
+    },
+    {
+      "include": "#全局名称"
+    },
+    {
+      "include": "#类型名"
+    },
+    {
+      "include": "#内置函数"
     },
     {
       "include": "#运算符"
     },
     {
-      "include": "#状态字面量"
+      "include": "#成员调用"
     },
     {
-      "include": "#函数调用"
+      "include": "#普通调用"
     },
     {
-      "include": "#本地函数名"
+      "include": "#定义关键字"
+    },
+    {
+      "include": "#函数关键字"
+    },
+    {
+      "include": "#成员访问"
+    },
+    {
+      "include": "#属性访问"
     },
     {
       "include": "#标点"
@@ -62,26 +101,165 @@
           "begin": "\"",
           "end": "\"",
           "name": "string.quoted.double.ran",
-          "patterns": []
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.ran"
+            },
+            {
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "name": "meta.interpolation.ran",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.interpolation.begin.ran"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.interpolation.end.ran"
+                }
+              },
+              "patterns": [
+                {
+                  "match": "[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+",
+                  "name": "variable.other.interpolation.ran"
+                }
+              ]
+            }
+          ]
         },
         {
           "begin": "'",
           "end": "'",
           "name": "string.quoted.single.ran",
-          "patterns": []
+          "patterns": [
+            {
+              "match": "\\\\.",
+              "name": "constant.character.escape.ran"
+            },
+            {
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "name": "meta.interpolation.ran",
+              "beginCaptures": {
+                "0": {
+                  "name": "punctuation.definition.interpolation.begin.ran"
+                }
+              },
+              "endCaptures": {
+                "0": {
+                  "name": "punctuation.definition.interpolation.end.ran"
+                }
+              },
+              "patterns": [
+                {
+                  "match": "[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+",
+                  "name": "variable.other.interpolation.ran"
+                }
+              ]
+            }
+          ]
         }
       ]
     },
     "数字": {
-      "match": "(?<![\\w\\u4e00-\\u9fff])-?\\d+(\\.\\d+)?",
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])-?\\d+(?:\\.\\d+)?(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
       "name": "constant.numeric.ran"
     },
-    "状态字面量": {
-      "match": "(?<![\\w\\u4e00-\\u9fff])(真|假|True|False|None)(?![\\w\\u4e00-\\u9fff])",
-      "name": "constant.language.boolean.ran"
+    "函数定义": {
+      "begin": "^\\s*(?:(导出)\\s+)?(函数|模型)\\s+(?:([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(:)\\s*)?([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\()",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.import.ran"
+        },
+        "2": {
+          "name": "storage.type.function.ran"
+        },
+        "3": {
+          "name": "entity.name.type.ran"
+        },
+        "4": {
+          "name": "punctuation.separator.key-value.ran"
+        },
+        "5": {
+          "name": "entity.name.function.ran"
+        },
+        "6": {
+          "name": "punctuation.section.parens.begin.ran"
+        }
+      },
+      "end": "\\)(?=\\s*\\{)",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.parens.end.ran"
+        }
+      },
+      "name": "meta.function.definition.ran",
+      "patterns": [
+        {
+          "include": "#参数定义"
+        },
+        {
+          "include": "#注释"
+        },
+        {
+          "include": "#文本"
+        },
+        {
+          "include": "#数字"
+        },
+        {
+          "include": "#特殊值"
+        },
+        {
+          "include": "#全局名称"
+        },
+        {
+          "include": "#内置函数"
+        },
+        {
+          "include": "#运算符"
+        },
+        {
+          "include": "#普通调用"
+        },
+        {
+          "include": "#标点"
+        }
+      ]
+    },
+    "函数注入": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(函数)\\s*(?=\\()",
+      "name": "keyword.other.injection.ran"
+    },
+    "导入语句": {
+      "begin": "^\\s*(导入)\\s+",
+      "beginCaptures": {
+        "1": {
+          "name": "keyword.control.import.ran"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#注释"
+        },
+        {
+          "include": "#导入修饰"
+        },
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.ran"
+        },
+        {
+          "match": "[^\\s,]+",
+          "name": "entity.name.namespace.ran"
+        }
+      ]
     },
     "定义语句": {
-      "match": "^\\s*(类型|常量|变量|容量)\\s+([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*:\\s*([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)",
+      "match": "^\\s*(类型|常量|变量|容量)\\s+([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(:)\\s*([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)",
       "captures": {
         "1": {
           "name": "storage.type.ran"
@@ -90,73 +268,90 @@
           "name": "entity.name.type.ran"
         },
         "3": {
+          "name": "punctuation.separator.key-value.ran"
+        },
+        "4": {
           "name": "variable.other.ran"
         }
       }
     },
-    "函数定义": {
-      "match": "^\\s*(函数|模型|导出)\\s+(?:([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*:\\s*)?([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*\\(",
-      "captures": {
+    "模块名": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(文本|数组|数学|路径|文件|对象|类型|模型|参数|链接|配置|进程)\\s*(?=\\.)",
+      "name": "support.class.ran"
+    },
+    "条件语句": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(如果|或者|否则)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "keyword.control.conditional.ran"
+    },
+    "循环语句": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(循环|对于)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "keyword.control.loop.ran"
+    },
+    "流程语句": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(返回|退出|继续|跳出)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "keyword.control.flow.ran"
+    },
+    "导出选择": {
+      "begin": "^\\s*(导出)\\s+(?!函数(?:\\s|$))",
+      "beginCaptures": {
         "1": {
-          "name": "storage.type.function.ran"
+          "name": "keyword.control.import.ran"
+        }
+      },
+      "end": "$",
+      "patterns": [
+        {
+          "include": "#注释"
         },
-        "2": {
-          "name": "entity.name.type.ran"
+        {
+          "match": ",",
+          "name": "punctuation.separator.comma.ran"
         },
-        "3": {
+        {
+          "match": "[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+",
           "name": "entity.name.function.ran"
-        }
-      }
-    },
-    "参数列表": {
-      "patterns": [
-        {
-          "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*:\\s*([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)",
-          "captures": {
-            "1": {
-              "name": "entity.name.type.ran"
-            },
-            "2": {
-              "name": "variable.parameter.ran"
-            }
-          }
-        },
-        {
-          "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\.\\.\\.)",
-          "captures": {
-            "1": {
-              "name": "variable.parameter.ran"
-            },
-            "2": {
-              "name": "keyword.operator.ran"
-            }
-          }
-        }
-      ]
-    },
-    "控制语句": {
-      "patterns": [
-        {
-          "match": "\\b(如果|或者|否则|循环|执行)\\b",
-          "name": "keyword.control.ran"
         }
       ]
     },
     "导入导出": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(导入|导出)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "keyword.control.import.ran"
+    },
+    "导入修饰": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(命名|选择)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "keyword.other.import-modifier.ran"
+    },
+    "特殊值": {
       "patterns": [
         {
-          "match": "\\b(导入|导出)\\b",
-          "name": "keyword.control.import.ran"
+          "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(真|假|True|False)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+          "name": "constant.language.boolean.ran"
         },
         {
-          "match": "\\b(命名|选择)\\b",
-          "name": "keyword.other.import-modifier.ran"
+          "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(无|None)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+          "name": "constant.language.null.ran"
         }
       ]
     },
-    "返回语句": {
-      "match": "\\b返回\\b",
-      "name": "keyword.control.flow.ran"
+    "全局名称": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(参数|环境变量|操作系统|正无穷大|负无穷大|空白文本|自己)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "variable.language.ran"
+    },
+    "类型名": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(文本|数字|状态|大小|列表|数组|对象|空白|任意|真假)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "entity.name.type.ran"
+    },
+    "内置函数": {
+      "patterns": [
+        {
+          "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(取得操作系统名称|解析JSON文本|是否为绝对路径|转JSON文本|解析INI文本|读取INI文件|生成INI文本|写入INI文件|按分隔符分割|按分隔符连接|去除左端空白|去除右端空白|读取对象文件|写入对象文件|INI段列表|INI键列表|INI转数字|INI转状态|进程是否运行|强制结束进程|查找子文本|首字母大写|是否为数字|路径文件名|是否为文件|是否为目录|取程序参数|取环境变量|对象键列表|对象值列表|INI取段|INI有段|INI有键|当前进程号|终端输出|终端输入|文本长度|文本索引|文本拼接|编码长度|字符数量|取子文本|是否包含|修剪空白|替换文本|开头是否|结尾是否|反转文本|正则查找|规范文本|正则替换|路径拼接|路径目录|路径名称|路径拓展|路径规范|路径段前|追加列表|路径层级|路径存在|绝对路径|删除路径|路径大小|对象项数|INI取|INI设|INI删|读取文件|写入文件|追加文件|复制文件|移动文件|删除文件|执行进程|等待进程|写入进程|关闭输入|结束进程|刷新进程|列出进程|清理进程|转大写|转小写|路径段|前几项|对象取|对象设|对象有|对象删|取进程)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+          "name": "support.function.builtin.ran"
+        },
+        {
+          "match": "\\b(?:abs|round|min|max|sum|pow|divmod|len|repr|ord|chr|format|bin|oct|hex|list|sorted|reversed|enumerate|zip|range|any|all|map|filter|open|print|int|float|bool|str|tuple|dict|set)\\b(?=\\s*\\()",
+          "name": "support.function.builtin.ran"
+        }
+      ]
     },
     "运算符": {
       "patterns": [
@@ -165,33 +360,83 @@
           "name": "keyword.operator.spread.ran"
         },
         {
-          "match": "(<=|>=|==|!=|&&|\\|\\||\\+\\+|--|\\+=|-=|not\\b|and\\b|or\\b|in\\b)",
+          "match": "(<=|>=|==|!=|&&|\\|\\||\\+\\+|--|\\+=|-=|=)",
           "name": "keyword.operator.ran"
         },
         {
-          "match": "[+\\-*/%<>=!&|^~?]",
+          "match": "(?<!\\|)\\|(?!\\|)",
           "name": "keyword.operator.ran"
-        }
-      ]
-    },
-    "函数调用": {
-      "patterns": [
+        },
         {
-          "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\()",
-          "captures": {
-            "1": {
-              "name": "support.function.ran"
-            },
-            "2": {
-              "name": "punctuation.section.parens.begin.ran"
-            }
-          }
+          "match": "[+\\-*/%<>!&^~?]",
+          "name": "keyword.operator.ran"
+        },
+        {
+          "match": "\\b(and|or|not|in)\\b",
+          "name": "keyword.operator.word.ran"
         }
       ]
     },
-    "本地函数名": {
-      "match": "\\b(终端输出|终端输入|文本长度|文本索引|文本拼接|修剪空白|正则查找)\\b",
-      "name": "support.function.builtin.ran"
+    "成员调用": {
+      "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\.)\\s*([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\()",
+      "captures": {
+        "1": {
+          "name": "variable.other.object.ran"
+        },
+        "2": {
+          "name": "punctuation.accessor.ran"
+        },
+        "3": {
+          "name": "entity.name.function.ran"
+        },
+        "4": {
+          "name": "punctuation.section.parens.begin.ran"
+        }
+      }
+    },
+    "普通调用": {
+      "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\()",
+      "captures": {
+        "1": {
+          "name": "support.function.ran"
+        },
+        "2": {
+          "name": "punctuation.section.parens.begin.ran"
+        }
+      }
+    },
+    "定义关键字": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(类型|常量|变量|容量)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "storage.type.ran"
+    },
+    "函数关键字": {
+      "match": "(?<![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])(函数|模型)(?![\\w\\u3400-\\u4dbf\\u4e00-\\u9fff])",
+      "name": "storage.type.function.ran"
+    },
+    "成员访问": {
+      "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\.)\\s*((?!\\d)[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)",
+      "captures": {
+        "1": {
+          "name": "variable.other.object.ran"
+        },
+        "2": {
+          "name": "punctuation.accessor.ran"
+        },
+        "3": {
+          "name": "variable.other.property.ran"
+        }
+      }
+    },
+    "属性访问": {
+      "match": "(\\.)\\s*(?!(?!\\d)[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+\\s*\\()((?!\\d)[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)",
+      "captures": {
+        "1": {
+          "name": "punctuation.accessor.ran"
+        },
+        "2": {
+          "name": "variable.other.property.ran"
+        }
+      }
     },
     "标点": {
       "patterns": [
@@ -224,12 +469,82 @@
           "name": "punctuation.separator.comma.ran"
         },
         {
-          "match": "[:=]",
+          "match": ":",
           "name": "punctuation.separator.key-value.ran"
         },
         {
           "match": "\\.",
           "name": "punctuation.accessor.ran"
+        }
+      ]
+    },
+    "参数定义": {
+      "patterns": [
+        {
+          "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(:)\\s*([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\.\\.\\.)?",
+          "captures": {
+            "1": {
+              "name": "entity.name.type.ran"
+            },
+            "2": {
+              "name": "punctuation.separator.key-value.ran"
+            },
+            "3": {
+              "name": "variable.parameter.ran"
+            },
+            "4": {
+              "name": "keyword.operator.spread.ran"
+            }
+          }
+        },
+        {
+          "match": "([\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(\\.\\.\\.)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.ran"
+            },
+            "2": {
+              "name": "keyword.operator.spread.ran"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\()\\s*((?!\\d)[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(?=[,)])",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.ran"
+            }
+          }
+        },
+        {
+          "match": "(,)\\s*((?!\\d)[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(?=[,)])",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.comma.ran"
+            },
+            "2": {
+              "name": "variable.parameter.ran"
+            }
+          }
+        },
+        {
+          "match": "(?<=\\()\\s*((?!\\d)[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(?==)",
+          "captures": {
+            "1": {
+              "name": "variable.parameter.ran"
+            }
+          }
+        },
+        {
+          "match": "(,)\\s*((?!\\d)[\\w\\u3400-\\u4dbf\\u4e00-\\u9fff]+)\\s*(?==)",
+          "captures": {
+            "1": {
+              "name": "punctuation.separator.comma.ran"
+            },
+            "2": {
+              "name": "variable.parameter.ran"
+            }
+          }
         }
       ]
     }

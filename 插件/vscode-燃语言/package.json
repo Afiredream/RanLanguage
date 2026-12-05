@@ -2,7 +2,7 @@
   "name": "ran-language",
   "displayName": "燃语言",
   "description": "燃语言（RanLanguage）的语法高亮与语言配置",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "afiredream",
   "license": "GPL-3.0-or-later",
   "engines": {

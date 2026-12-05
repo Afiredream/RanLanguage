@@ -24,7 +24,7 @@ cp -r 插件/vscode-燃语言 ~/.vscode/extensions/
 ```bash
 cd 插件/vscode-燃语言
 npx @vscode/vsce package
-code --install-extension ran-language-0.1.0.vsix
+code --install-extension ran-language-0.1.1.vsix
 ```
 
 ### 方式三：开发调试
@@ -37,19 +37,24 @@ code --install-extension ran-language-0.1.0.vsix
 |---|---|---|
 | 注释 | `# 说明`、`// 说明` | comment |
 | 文本 | `"你好"`、`'单引号'` | string |
+| 字符串插值 | `"${名字}"` 中的 `名字` | variable.other.interpolation |
+| 转义 | `"第一行\n第二行"` | constant.character.escape |
 | 数字 | `12`、`3.14`、`-5` | constant.numeric |
-| 状态 | `真` `假` `True` `False` `None` | constant.language |
+| 状态 | `真` `假` `True` `False` | constant.language.boolean |
+| 空值 / 删除 | `无` `None` | constant.language.null |
 | 定义语句 | `变量` `常量` `容量` `类型` | storage.type |
-| 类型名 | `文本` `数字` `列表` `对象` `状态` `任意` | entity.name.type |
-| 函数定义 | `函数` `模型` `导出` | storage.type.function |
-| 函数名 | `导出 文本:索引(` 中的 `索引` | entity.name.function |
-| 控制语句 | `如果` `或者` `否则` `循环` `执行` | keyword.control |
+| 类型名 | `文本` `数字` `列表` `对象` `状态` `数组` `任意` | entity.name.type |
+| 函数定义 | `函数` `模型` `导出 函数` | storage.type.function |
+| 函数名 | `导出 函数 文本:索引(` 中的 `索引` | entity.name.function |
+| 控制语句 | `如果` `或者` `否则` `循环` `对于` | keyword.control |
+| 流程语句 | `返回` `退出` `继续` `跳出` | keyword.control.flow |
 | 导入导出 | `导入` `导出` `命名` `选择` | keyword.control.import |
-| 返回 | `返回` | keyword.control.flow |
-| 运算符 | `+ - * / % <= == != and or not in ...` | keyword.operator |
+| 运算符 | `+ - * / % <= == != and or not in ...` 与管道 | keyword.operator |
 | 参数 | `文本:a` 中的 `a` | variable.parameter |
 | 变量名 | `变量 数字:名称` 中的 `名称` | variable.other |
-| 内置函数 | `终端输出`、`文本拼接` 等 | support.function.builtin |
+| 全局名称 | `参数` `环境变量` `自己` `操作系统` | variable.language |
+| 内置函数 | `终端输出`、`读取文件`、`执行进程` 等 | support.function.builtin |
+| 模块命名空间 | `文本.拼接` 中的 `文本` | support.class |
 
 ## 语言配置
 
@@ -74,7 +79,8 @@ vscode-燃语言/
 
 - 仅提供**语法高亮**与**编辑辅助**，不含编译、运行、跳转定义等功能
 - 高亮基于正则匹配，不做语义分析。例如变量名恰好叫 `真` 时会被当作状态字面量
-- 多行文本（跨行字符串）内部的高亮可能不完整，因为语言允许字符串跨行
+- 函数定义与变量定义按**行首**匹配；同一行写多条定义时，只有第一条能完整高亮
+- 文本支持跨行，多行字符串会持续按字符串着色，直到遇到匹配的引号或文件结束
 
 ## 许可
 
