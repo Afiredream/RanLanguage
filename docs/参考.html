@@ -416,8 +416,32 @@ int float bool str list tuple dict set
 <td>从 1 开始，含两端</td>
 </tr>
 <tr>
+<td><code>提取(文本, 开始, 结束)</code></td>
+<td>获取从开始到结束（含两端）的文本副本</td>
+</tr>
+<tr>
+<td><code>截取(文本, 开始, 结束)</code></td>
+<td>获取 <code>{片段, 剩余}</code>：片段是副本，剩余是删除片段后的文本</td>
+</tr>
+<tr>
+<td><code>从前截取(文本, 数量)</code></td>
+<td>从开头截取指定数量，返回 <code>{片段, 剩余}</code></td>
+</tr>
+<tr>
+<td><code>从后截取(文本, 数量)</code></td>
+<td>从结尾截取指定数量，返回 <code>{片段, 剩余}</code></td>
+</tr>
+<tr>
 <td><code>从前切割</code> / <code>从后切割</code></td>
 <td>取前/后若干字符</td>
+</tr>
+<tr>
+<td><code>从前删除(文本, 数量或字符串)</code></td>
+<td>删除开头指定数量字符；字符串匹配时删除前缀，否则原样返回</td>
+</tr>
+<tr>
+<td><code>从后删除(文本, 数量或字符串)</code></td>
+<td>删除结尾指定数量字符；字符串匹配时删除后缀，否则原样返回</td>
 </tr>
 <tr>
 <td><code>开头匹配</code> / <code>结尾匹配</code></td>
@@ -425,7 +449,7 @@ int float bool str list tuple dict set
 </tr>
 <tr>
 <td><code>查找(文本, 子串)</code></td>
-<td>第一次出现的位置，找不到为 0</td>
+<td>所有匹配项；单字符返回 <code>[位置, ...]</code>，多字符返回 <code>[[首, 尾], ...]</code>，无匹配为 <code>[]</code></td>
 </tr>
 <tr>
 <td><code>从后往前查找(文本, 子串)</code></td>
